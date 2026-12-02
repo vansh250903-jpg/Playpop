@@ -4,152 +4,235 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>PlayPop - Play. Compete. Repeat.</title>
+<title>PlayPop - Mini Games</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#fff9ef;
-color:#292343;
+* {
+    box-sizing: border-box;
 }
 
-header{
-background:#7454ed;
-color:white;
-padding:18px;
-display:flex;
-justify-content:space-between;
-align-items:center;
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f3ff;
 }
 
-.logo{font-size:27px;font-weight:900}
-.logo span{color:#ffe66d}
-
-nav a{
-color:white;
-text-decoration:none;
-margin-left:12px;
-font-size:14px;
+body {
+    color: #222;
 }
 
-.hero{
-text-align:center;
-padding:45px 15px;
-background:linear-gradient(135deg,#ffe66d,#ff9eae);
+button {
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
-.hero h1{font-size:36px}
-
-.badge{
-display:inline-block;
-background:white;
-padding:9px 17px;
-border-radius:30px;
-font-weight:bold;
+header {
+    background: #6c4cff;
+    color: white;
+    padding: 20px;
+    text-align: center;
 }
 
-button{
-border:0;
-border-radius:30px;
-padding:13px 20px;
-background:#7454ed;
-color:white;
-font-weight:bold;
-font-size:15px;
-cursor:pointer;
+header h1 {
+    margin: 0;
+    font-size: 32px;
 }
 
-.section{
-padding:25px 16px;
-max-width:1000px;
-margin:auto;
+header p {
+    margin-bottom: 0;
 }
 
-.games{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-gap:14px;
+.hero {
+    text-align: center;
+    padding: 35px 15px;
 }
 
-.card{
-border-radius:20px;
-padding:22px 12px;
-text-align:center;
-background:white;
-box-shadow:0 4px 15px #00000012;
+.hero h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
 }
 
-.emoji{font-size:45px}
-
-.gamebox{
-background:white;
-border-radius:22px;
-padding:25px 15px;
-text-align:center;
-box-shadow:0 5px 20px #00000012;
+.hero p {
+    color: #666;
 }
 
-.time-options{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:10px;
-margin:20px 0;
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    padding: 20px;
+    max-width: 950px;
+    margin: auto;
 }
 
-.time-option{
-background:#f1edff;
-color:#7454ed;
-border:2px solid transparent;
-border-radius:15px;
-padding:16px 8px;
+.card {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
 }
 
-.time-option.selected{
-background:#7454ed;
-color:white;
-border:2px solid #ffe66d;
+.card h3 {
+    font-size: 22px;
 }
 
-#gameMessage{
-font-size:22px;
-font-weight:900;
-margin:20px 0;
-min-height:28px;
+.card p {
+    color: #777;
 }
 
-.score{
-font-size:23px;
-font-weight:bold;
-margin:15px;
+.play-btn {
+    background: #6c4cff;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
 }
 
-#timer{
-font-size:20px;
-font-weight:bold;
+.play-btn:active {
+    transform: scale(0.97);
 }
 
-#gameButton{
-font-size:23px;
-padding:24px;
-min-width:200px;
-background:#ff5577;
-margin:20px 0;
+.coming {
+    background: #ddd;
+    color: #555;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
 }
 
-#result{
-font-weight:bold;
-font-size:18px;
+#gameScreen {
+    display: none;
+    text-align: center;
+    padding: 20px 15px 40px;
 }
 
-footer{
-background:#292343;
-color:white;
-padding:25px;
-text-align:center;
-margin-top:30px;
+.gamebox {
+    max-width: 500px;
+    margin: 20px auto;
+    background: white;
+    padding: 25px 15px;
+    border-radius: 22px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    touch-action: manipulation;
+}
+
+#instruction {
+    font-size: 25px;
+    min-height: 65px;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+#gameButton {
+    width: 85%;
+    max-width: 300px;
+    min-height: 110px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4757;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#gameButton:active {
+    transform: scale(0.97);
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 25px 0;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.time-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.time-options button {
+    background: #eee;
+    border: 2px solid transparent;
+    padding: 12px 17px;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.time-options button.selected {
+    background: #6c4cff;
+    color: white;
+    border-color: #4a2de0;
+}
+
+#startBtn, #restartBtn, #shareBtn, #homeBtn {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 7px;
+}
+
+#startBtn, #restartBtn {
+    background: #6c4cff;
+    color: white;
+}
+
+#shareBtn {
+    background: #16a085;
+    color: white;
+}
+
+#homeBtn {
+    background: #eee;
+    color: #333;
+}
+
+#result {
+    font-size: 25px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+#gameOver {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+@media (max-width: 480px) {
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    #instruction {
+        font-size: 22px;
+    }
+
+    .stats {
+        font-size: 17px;
+    }
 }
 </style>
 </head>
@@ -157,331 +240,347 @@ margin-top:30px;
 <body>
 
 <header>
-<div class="logo">🎮 Play<span>Pop</span></div>
-<nav>
-<a href="#games">Games</a>
-<a href="#challenge">Play</a>
-</nav>
+    <h1>🎮 PlayPop</h1>
+    <p>Play. Compete. Have Fun!</p>
 </header>
 
-<section class="hero">
-<div class="badge">🎉 100% FREE TO PLAY</div>
-<h1>Ready, Player One?</h1>
-<p>Play fun games. Beat records. Challenge friends!</p>
-<a href="#games">
-<button>Explore Games 🚀</button>
-</a>
-</section>
+<div id="homeScreen">
 
-<section class="section" id="games">
-<h2>🔥 Popular Games</h2>
+    <section class="hero">
+        <h2>Welcome to PlayPop! 🎉</h2>
+        <p>Challenge yourself with fun mini-games.</p>
+    </section>
 
-<div class="games">
+    <section class="games">
 
-<div class="card">
-<div class="emoji">🔴</div>
-<h3>Don't Press!</h3>
-<p>Can you follow the rules?</p>
-<button onclick="openGame()">Play Now</button>
-</div>
+        <div class="card">
+            <h3>🚫 Don't Press!</h3>
+            <p>Follow the instructions carefully. Don't make mistakes!</p>
+            <button class="play-btn" onclick="openGame()">PLAY NOW</button>
+        </div>
 
-<div class="card">
-<div class="emoji">🧠</div>
-<h3>Fake Quiz</h3>
-<p>Can you beat the tricks?</p>
-<button onclick="comingSoon()">Coming Soon</button>
-</div>
+        <div class="card">
+            <h3>🧠 Fake Quiz</h3>
+            <p>Think carefully before answering!</p>
+            <button class="coming">COMING SOON</button>
+        </div>
 
-<div class="card">
-<div class="emoji">⚡</div>
-<h3>Perfect Timing</h3>
-<p>Test your reflexes.</p>
-<button onclick="comingSoon()">Coming Soon</button>
-</div>
+        <div class="card">
+            <h3>⚡ Perfect Timing</h3>
+            <p>Test your timing and reflexes.</p>
+            <button class="coming">COMING SOON</button>
+        </div>
 
-<div class="card">
-<div class="emoji">👶</div>
-<h3>Don't Wake Baby</h3>
-<p>Stay quiet and survive!</p>
-<button onclick="comingSoon()">Coming Soon</button>
-</div>
+        <div class="card">
+            <h3>👶 Don't Wake Baby</h3>
+            <p>Can you stay quiet and careful?</p>
+            <button class="coming">COMING SOON</button>
+        </div>
 
-</div>
-</section>
+    </section>
 
-<section class="section" id="challenge">
-
-<h2>🔴 Don't Press!</h2>
-
-<div class="gamebox">
-
-<h3>⏱️ Choose Your Game Time</h3>
-
-<div class="time-options">
-
-<button class="time-option selected"
-onclick="selectTime(20,this)">
-⚡ 20 Seconds
-</button>
-
-<button class="time-option"
-onclick="selectTime(40,this)">
-🔥 40 Seconds
-</button>
-
-<button class="time-option"
-onclick="selectTime(60,this)">
-👑 60 Seconds
-</button>
-
-<button class="time-option"
-onclick="selectTime(120,this)">
-💎 120 Seconds
-</button>
+    <section class="hero">
+        <h2>🏆 Global Leaderboard</h2>
+        <p>Compete with players around the world!</p>
+        <p><strong>Coming Soon</strong></p>
+    </section>
 
 </div>
 
-<p id="gameMessage">
-Choose your time and get ready!
-</p>
 
-<div class="score">
-🏆 Score: <span id="score">0</span>
+<div id="gameScreen">
+
+    <h2>🚫 Don't Press!</h2>
+    <p>Follow the instructions and score as many points as possible.</p>
+
+    <div class="gamebox">
+
+        <div id="setup">
+
+            <h3>Choose Your Game Time</h3>
+
+            <div class="time-options">
+                <button class="selected" onclick="selectTime(20,this)">20 sec</button>
+                <button onclick="selectTime(40,this)">40 sec</button>
+                <button onclick="selectTime(60,this)">60 sec</button>
+                <button onclick="selectTime(120,this)">120 sec</button>
+            </div>
+
+            <button id="startBtn" onclick="startGame()">START GAME</button>
+
+        </div>
+
+        <div id="playing" style="display:none;">
+
+            <div class="stats">
+                <div>⏱️ Time: <span id="timer">20</span></div>
+                <div>⭐ Score: <span id="score">0</span></div>
+            </div>
+
+            <div id="instruction">Get Ready!</div>
+
+            <button id="gameButton" type="button">TAP ME</button>
+
+        </div>
+
+        <div id="gameOver">
+
+            <h2>🎉 Game Over!</h2>
+
+            <div id="result"></div>
+
+            <button id="restartBtn" onclick="playAgain()">PLAY AGAIN</button>
+
+            <button id="shareBtn" onclick="shareScore()">SHARE SCORE</button>
+
+        </div>
+
+    </div>
+
+    <button id="homeBtn" onclick="goHome()">← BACK TO HOME</button>
+
 </div>
 
-<div id="timer">Time: 20</div>
-
-<button id="startButton" onclick="startGame()">
-START GAME 🚀
-</button>
-
-<br>
-
-<button id="gameButton"
-onclick="handleClick()"
-style="display:none">
-TAP ME!
-</button>
-
-<br>
-
-<button onclick="shareScore()">
-📲 Challenge Friends
-</button>
-
-<p id="result"></p>
-
-</div>
-</section>
-
-<section class="section">
-<h2>🏆 Global Leaderboard</h2>
-
-<div class="card">
-<div class="emoji">🌍</div>
-<h3>Coming Soon!</h3>
-<p>Compete with players around the world.</p>
-</div>
-</section>
 
 <footer>
-<h2>🎮 PlayPop</h2>
-<p>Play. Compete. Repeat.</p>
-<p>Free games for everyone ❤️</p>
+    <p>Made with ❤️ for gamers.</p>
 </footer>
+
 
 <script>
 
-let score=0;
-let time=20;
-let selectedTime=20;
-let active=false;
-let shouldPress=false;
+let selectedTime = 20;
+let timeLeft = 20;
+let score = 0;
 
-let timer=null;
-let roundTimer=null;
-let lastScore=0;
+let timerInterval = null;
+let instructionInterval = null;
 
-function openGame(){
-document.getElementById("challenge").scrollIntoView({
-behavior:"smooth"
-});
+let gameRunning = false;
+let shouldPress = true;
+
+
+// Open game
+
+function openGame() {
+
+    document.getElementById("homeScreen").style.display = "none";
+    document.getElementById("gameScreen").style.display = "block";
+
+    resetGame();
 }
 
-function selectTime(seconds,button){
 
-if(active)return;
+// Select game duration
 
-selectedTime=seconds;
-time=seconds;
+function selectTime(seconds, button) {
 
-document.querySelectorAll(".time-option").forEach(btn=>{
-btn.classList.remove("selected");
-});
+    if (gameRunning) return;
 
-button.classList.add("selected");
+    selectedTime = seconds;
 
-document.getElementById("timer").innerText=
-"Time: "+seconds;
+    document.querySelectorAll(".time-options button").forEach(btn => {
+        btn.classList.remove("selected");
+    });
 
-document.getElementById("gameMessage").innerText=
-"Ready for "+seconds+" seconds?";
+    button.classList.add("selected");
 
+    document.getElementById("timer").textContent = seconds;
 }
 
-function newRound(){
 
-shouldPress=Math.random()>=0.5;
+// Reset game
 
-const message=document.getElementById("gameMessage");
-const button=document.getElementById("gameButton");
+function resetGame() {
 
-if(shouldPress){
+    clearInterval(timerInterval);
+    clearInterval(instructionInterval);
 
-message.innerText="TAP THE BUTTON! 👆";
-button.innerText="TAP ME!";
-button.style.background="#22bd78";
+    gameRunning = false;
 
-}else{
+    score = 0;
+    timeLeft = selectedTime;
 
-message.innerText="DON'T TAP THE BUTTON! 🚫";
-button.innerText="IGNORE ME!";
-button.style.background="#ff5577";
+    document.getElementById("score").textContent = score;
+    document.getElementById("timer").textContent = timeLeft;
 
+    document.getElementById("setup").style.display = "block";
+    document.getElementById("playing").style.display = "none";
+    document.getElementById("gameOver").style.display = "none";
+
+    document.getElementById("instruction").textContent = "Get Ready!";
 }
 
-}
 
-function startGame(){
+// Start game
 
-clearInterval(timer);
-clearInterval(roundTimer);
+function startGame() {
 
-score=0;
-time=selectedTime;
-active=true;
+    if (gameRunning) return;
 
-document.getElementById("score").innerText=score;
-document.getElementById("timer").innerText="Time: "+time;
-document.getElementById("result").innerText="";
+    score = 0;
+    timeLeft = selectedTime;
+    gameRunning = true;
 
-document.getElementById("startButton").style.display="none";
-document.getElementById("gameButton").style.display="inline-block";
+    document.getElementById("score").textContent = score;
+    document.getElementById("timer").textContent = timeLeft;
 
-document.querySelectorAll(".time-option").forEach(btn=>{
-btn.disabled=true;
-});
+    document.getElementById("setup").style.display = "none";
+    document.getElementById("playing").style.display = "block";
+    document.getElementById("gameOver").style.display = "none";
 
-newRound();
+    newRound();
 
-timer=setInterval(function(){
+    timerInterval = setInterval(() => {
 
-time--;
+        timeLeft--;
 
-document.getElementById("timer").innerText=
-"Time: "+time;
+        document.getElementById("timer").textContent = timeLeft;
 
-if(time<=0){
-endGame();
-}
+        if (timeLeft <= 0) {
+            endGame();
+        }
 
-},1000);
+    }, 1000);
 
-roundTimer=setInterval(function(){
+    instructionInterval = setInterval(() => {
 
-if(active){
-newRound();
-}
+        if (gameRunning) {
+            newRound();
+        }
 
-},1400);
-
-}
-
-function handleClick(){
-
-if(!active)return;
-
-if(shouldPress){
-score++;
-}else{
-score=Math.max(0,score-1);
-}
-
-document.getElementById("score").innerText=score;
+    }, 1400);
 
 }
 
-function endGame(){
 
-active=false;
+// Change instruction
 
-clearInterval(timer);
-clearInterval(roundTimer);
+function newRound() {
 
-lastScore=score;
+    shouldPress = Math.random() < 0.5;
 
-document.getElementById("gameMessage").innerText=
-"GAME OVER! 🎉";
+    const instruction = document.getElementById("instruction");
+    const gameButton = document.getElementById("gameButton");
 
-document.getElementById("gameButton").style.display="none";
+    if (shouldPress) {
 
-document.getElementById("startButton").style.display="inline-block";
-document.getElementById("startButton").innerText="PLAY AGAIN 🔄";
+        instruction.textContent = "TAP THE BUTTON! 👇";
+        gameButton.textContent = "TAP ME";
+        gameButton.style.background = "#16a085";
 
-document.getElementById("result").innerText=
-"🏆 Your final score: "+score+
-" | Duration: "+selectedTime+" seconds";
+    } else {
 
-document.querySelectorAll(".time-option").forEach(btn=>{
-btn.disabled=false;
-});
+        instruction.textContent = "DON'T TAP IT! 🚫";
+        gameButton.textContent = "IGNORE ME";
+        gameButton.style.background = "#ff4757";
 
-}
-
-function shareScore(){
-
-const message=
-"I scored "+lastScore+
-" points on PlayPop! Can you beat me? 🎮";
-
-if(navigator.share){
-
-navigator.share({
-title:"PlayPop Challenge",
-text:message,
-url:location.href
-}).catch(function(){});
-
-}else{
-
-prompt("Copy your challenge:",message+" "+location.href);
+    }
 
 }
 
+
+// Handle button click
+
+function handleClick(event) {
+
+    if (event) {
+        event.preventDefault();
+    }
+
+    if (!gameRunning) return;
+
+    if (shouldPress) {
+
+        score++;
+
+    } else {
+
+        score = Math.max(0, score - 1);
+
+    }
+
+    document.getElementById("score").textContent = score;
+
 }
 
-function comingSoon(){
-alert("This game is coming soon! 🚀");
+
+// Use one click handler.
+// touch-action: manipulation helps prevent double-tap zoom.
+// Avoids separate touchstart and click handlers counting the same tap.
+
+document.getElementById("gameButton").addEventListener("click", handleClick);
+
+
+// End game
+
+function endGame() {
+
+    gameRunning = false;
+
+    clearInterval(timerInterval);
+    clearInterval(instructionInterval);
+
+    document.getElementById("playing").style.display = "none";
+    document.getElementById("gameOver").style.display = "block";
+
+    document.getElementById("result").textContent =
+        "Your Score: " + score + " 🏆";
+
+}
+
+
+// Play again
+
+function playAgain() {
+
+    resetGame();
+
+}
+
+
+// Share score
+
+function shareScore() {
+
+    const message =
+        "I scored " + score +
+        " points in Don't Press! on PlayPop. Can you beat me?";
+
+    if (navigator.share) {
+
+        navigator.share({
+            title: "PlayPop Challenge",
+            text: message,
+            url: window.location.href
+        }).catch(() => {});
+
+    } else {
+
+        prompt("Copy and share your score:", message + " " + window.location.href);
+
+    }
+
+}
+
+
+// Return home
+
+function goHome() {
+
+    clearInterval(timerInterval);
+    clearInterval(instructionInterval);
+
+    gameRunning = false;
+
+    document.getElementById("gameScreen").style.display = "none";
+    document.getElementById("homeScreen").style.display = "block";
+
+    resetGame();
+
 }
 
 </script>
 
 </body>
 </html>
-/* Prevent accidental zoom during gameplay */
-
-button {
-    touch-action: manipulation;
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-}
-
-#gameButton {
-    touch-action: manipulation;
-    user-select: none;
-}
-
-.gamebox {
-    touch-action: manipulation;
-}
