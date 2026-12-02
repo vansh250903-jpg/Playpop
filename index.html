@@ -468,3 +468,20 @@ alert("This game is coming soon! 🚀");
 
 </body>
 </html>
+/* Prevent accidental zoom during gameplay */
+
+button {
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#gameButton {
+    touch-action: manipulation;
+    user-select: none;
+}
+
+.gamebox {
+    touch-action: manipulation;
+}
