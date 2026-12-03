@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>PlayPop - Mini Games</title>
 
 <style>
@@ -16,9 +15,6 @@ html, body {
     padding: 0;
     font-family: Arial, sans-serif;
     background: #f5f3ff;
-}
-
-body {
     color: #222;
 }
 
@@ -41,10 +37,6 @@ header {
 header h1 {
     margin: 0;
     font-size: 32px;
-}
-
-header p {
-    margin-bottom: 0;
 }
 
 .hero {
@@ -96,10 +88,6 @@ header p {
     font-weight: bold;
 }
 
-.play-btn:active {
-    transform: scale(0.97);
-}
-
 .coming {
     background: #ddd;
     color: #555;
@@ -108,13 +96,13 @@ header p {
     border-radius: 25px;
 }
 
-#gameScreen {
+#gameScreen, #quizScreen {
     display: none;
     text-align: center;
     padding: 20px 15px 40px;
 }
 
-.gamebox {
+.gamebox, .quizbox {
     max-width: 500px;
     margin: 20px auto;
     background: white;
@@ -142,13 +130,6 @@ header p {
     font-size: 28px;
     font-weight: bold;
     touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-    -webkit-user-select: none;
-    user-select: none;
-}
-
-#gameButton:active {
-    transform: scale(0.97);
 }
 
 .stats {
@@ -181,7 +162,8 @@ header p {
     border-color: #4a2de0;
 }
 
-#startBtn, #restartBtn, #shareBtn, #homeBtn {
+#startBtn, #restartBtn, #shareBtn, #homeBtn,
+#nextQuestion, #quizAgain {
     border: none;
     padding: 13px 25px;
     border-radius: 25px;
@@ -190,7 +172,7 @@ header p {
     margin: 7px;
 }
 
-#startBtn, #restartBtn {
+#startBtn, #restartBtn, #nextQuestion, #quizAgain {
     background: #6c4cff;
     color: white;
 }
@@ -211,8 +193,78 @@ header p {
     margin: 20px 0;
 }
 
-#gameOver {
+#gameOver, #quizResult {
     display: none;
+}
+
+/* Fake Quiz */
+
+.quiz-progress {
+    font-size: 16px;
+    font-weight: bold;
+    color: #6c4cff;
+    margin-bottom: 18px;
+}
+
+#questionText {
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin: 20px 0;
+}
+
+#questionCategory {
+    color: #777;
+    font-size: 14px;
+}
+
+.answer-options {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.answer-option {
+    background: #f0edff;
+    border: 2px solid transparent;
+    border-radius: 13px;
+    padding: 15px 12px;
+    min-height: 52px;
+    font-size: 16px;
+    text-align: left;
+}
+
+.answer-option:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.answer-option.correct {
+    background: #d5f8e5;
+    border-color: #16a085;
+    color: #08734f;
+}
+
+.answer-option.wrong {
+    background: #ffe0e0;
+    border-color: #ff4757;
+    color: #b52222;
+}
+
+#answerFeedback {
+    min-height: 25px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+#nextQuestion {
+    display: none;
+}
+
+.quiz-result-score {
+    font-size: 42px;
+    color: #6c4cff;
+    font-weight: bold;
 }
 
 footer {
@@ -230,6 +282,10 @@ footer {
         font-size: 22px;
     }
 
+    #questionText {
+        font-size: 20px;
+    }
+
     .stats {
         font-size: 17px;
     }
@@ -243,6 +299,8 @@ footer {
     <h1>🎮 PlayPop</h1>
     <p>Play. Compete. Have Fun!</p>
 </header>
+
+<!-- HOME PAGE -->
 
 <div id="homeScreen">
 
@@ -261,8 +319,8 @@ footer {
 
         <div class="card">
             <h3>🧠 Fake Quiz</h3>
-            <p>Think carefully before answering!</p>
-            <button class="coming">COMING SOON</button>
+            <p>10 random questions in every round. How smart are you?</p>
+            <button class="play-btn" onclick="openQuiz()">PLAY NOW</button>
         </div>
 
         <div class="card">
@@ -287,6 +345,8 @@ footer {
 
 </div>
 
+
+<!-- DON'T PRESS GAME -->
 
 <div id="gameScreen">
 
@@ -342,12 +402,77 @@ footer {
 </div>
 
 
+<!-- FAKE QUIZ GAME -->
+
+<div id="quizScreen">
+
+    <h2>🧠 Fake Quiz</h2>
+    <p>Answer 10 random questions. Get as many points as you can!</p>
+
+    <div class="quizbox">
+
+        <div id="quizPlaying">
+
+            <div class="stats">
+                <div>⭐ Score: <span id="quizScore">0</span></div>
+                <div>📝 <span id="questionNumber">1</span>/10</div>
+            </div>
+
+            <div class="quiz-progress" id="quizProgress">
+                QUESTION 1 OF 10
+            </div>
+
+            <div id="questionCategory"></div>
+
+            <div id="questionText"></div>
+
+            <div class="answer-options" id="answerOptions"></div>
+
+            <div id="answerFeedback" aria-live="polite"></div>
+
+            <button id="nextQuestion" onclick="nextQuizQuestion()">
+                NEXT QUESTION →
+            </button>
+
+        </div>
+
+        <div id="quizResult">
+
+            <h2>🎉 Round Complete!</h2>
+
+            <div class="quiz-result-score">
+                <span id="finalQuizScore">0</span>/10
+            </div>
+
+            <p id="quizMessage"></p>
+
+            <button id="quizAgain" onclick="startQuizRound()">
+                PLAY ANOTHER ROUND
+            </button>
+
+            <button id="shareBtn" onclick="shareQuizScore()">
+                SHARE SCORE
+            </button>
+
+        </div>
+
+    </div>
+
+    <button id="homeBtn" onclick="quizGoHome()">← BACK TO HOME</button>
+
+</div>
+
+
 <footer>
     <p>Made with ❤️ for gamers.</p>
 </footer>
 
 
 <script>
+
+/* ==================================
+   DON'T PRESS GAME
+================================== */
 
 let selectedTime = 20;
 let timeLeft = 20;
@@ -359,19 +484,14 @@ let instructionInterval = null;
 let gameRunning = false;
 let shouldPress = true;
 
-
-// Open game
-
 function openGame() {
 
     document.getElementById("homeScreen").style.display = "none";
+    document.getElementById("quizScreen").style.display = "none";
     document.getElementById("gameScreen").style.display = "block";
 
     resetGame();
 }
-
-
-// Select game duration
 
 function selectTime(seconds, button) {
 
@@ -387,9 +507,6 @@ function selectTime(seconds, button) {
 
     document.getElementById("timer").textContent = seconds;
 }
-
-
-// Reset game
 
 function resetGame() {
 
@@ -410,9 +527,6 @@ function resetGame() {
 
     document.getElementById("instruction").textContent = "Get Ready!";
 }
-
-
-// Start game
 
 function startGame() {
 
@@ -450,11 +564,7 @@ function startGame() {
         }
 
     }, 1400);
-
 }
-
-
-// Change instruction
 
 function newRound() {
 
@@ -476,43 +586,24 @@ function newRound() {
         gameButton.style.background = "#ff4757";
 
     }
-
 }
-
-
-// Handle button click
 
 function handleClick(event) {
 
-    if (event) {
-        event.preventDefault();
-    }
+    if (event) event.preventDefault();
 
     if (!gameRunning) return;
 
     if (shouldPress) {
-
         score++;
-
     } else {
-
         score = Math.max(0, score - 1);
-
     }
 
     document.getElementById("score").textContent = score;
-
 }
 
-
-// Use one click handler.
-// touch-action: manipulation helps prevent double-tap zoom.
-// Avoids separate touchstart and click handlers counting the same tap.
-
 document.getElementById("gameButton").addEventListener("click", handleClick);
-
-
-// End game
 
 function endGame() {
 
@@ -526,20 +617,11 @@ function endGame() {
 
     document.getElementById("result").textContent =
         "Your Score: " + score + " 🏆";
-
 }
-
-
-// Play again
 
 function playAgain() {
-
     resetGame();
-
 }
-
-
-// Share score
 
 function shareScore() {
 
@@ -558,13 +640,8 @@ function shareScore() {
     } else {
 
         prompt("Copy and share your score:", message + " " + window.location.href);
-
     }
-
 }
-
-
-// Return home
 
 function goHome() {
 
@@ -577,6 +654,485 @@ function goHome() {
     document.getElementById("homeScreen").style.display = "block";
 
     resetGame();
+}
+
+
+/* ==================================
+   FAKE QUIZ - QUESTION BANK
+================================== */
+
+/*
+50 general knowledge questions.
+Each entry contains:
+question, correct answer, wrong answer 1,
+wrong answer 2, wrong answer 3.
+*/
+
+const generalQuestions = [
+
+["Which planet is known as the Red Planet?","Mars","Venus","Jupiter","Mercury"],
+["What is the largest ocean on Earth?","Pacific Ocean","Atlantic Ocean","Indian Ocean","Arctic Ocean"],
+["How many sides does a hexagon have?","6","5","7","8"],
+["What is the chemical symbol for gold?","Au","Ag","Go","Gd"],
+["Which animal is known as the King of the Jungle?","Lion","Tiger","Elephant","Leopard"],
+["How many days are there in a leap year?","366","365","364","367"],
+["Which instrument has black and white keys?","Piano","Guitar","Flute","Violin"],
+["What is the fastest land animal?","Cheetah","Lion","Horse","Leopard"],
+["Which language is primarily spoken in Brazil?","Portuguese","Spanish","French","Italian"],
+["What is the main ingredient in traditional guacamole?","Avocado","Cucumber","Spinach","Peas"],
+["Which planet has the most prominent ring system?","Saturn","Mars","Earth","Mercury"],
+["How many colours are traditionally listed in a rainbow?","7","5","6","8"],
+["What is the largest mammal in the world?","Blue whale","African elephant","Giraffe","Hippopotamus"],
+["Which bird is often associated with delivering babies in folklore?","Stork","Eagle","Swan","Crow"],
+["What is the freezing point of water in Celsius?","0°C","10°C","32°C","-10°C"],
+["Which sport uses a shuttlecock?","Badminton","Tennis","Squash","Table tennis"],
+["What is the currency of Japan?","Yen","Won","Yuan","Ringgit"],
+["Which metal is liquid at ordinary room temperature?","Mercury","Iron","Copper","Aluminium"],
+["How many players are on the field for one football team in a standard soccer match?","11","9","10","12"],
+["Which is the smallest prime number?","2","1","3","5"],
+["What do bees collect from flowers to make honey?","Nectar","Sand","Leaves","Tree bark"],
+["Which continent is the Sahara Desert located in?","Africa","Asia","Australia","South America"],
+["What is the largest planet in our solar system?","Jupiter","Saturn","Neptune","Earth"],
+["Which organ pumps blood around the human body?","Heart","Lungs","Liver","Kidneys"],
+["How many hours are there in two days?","48","24","36","72"],
+["Which shape has three sides?","Triangle","Square","Pentagon","Rectangle"],
+["What is the hardest natural substance commonly known?","Diamond","Gold","Iron","Quartz"],
+["Which gas do plants absorb from the atmosphere?","Carbon dioxide","Oxygen","Nitrogen","Hydrogen"],
+["Which animal is famous for changing its colour?","Chameleon","Kangaroo","Penguin","Camel"],
+["What is the largest hot desert in the world?","Sahara","Gobi","Kalahari","Arabian Desert"],
+["Which month has 28 days in a common year?","February","January","March","April"],
+["What is the capital city of France?","Paris","Rome","Madrid","Berlin"],
+["Which device is used to measure temperature?","Thermometer","Barometer","Speedometer","Altimeter"],
+["What is the opposite of a synonym?","Antonym","Homonym","Acronym","Pronoun"],
+["Which planet is closest to the Sun?","Mercury","Venus","Earth","Mars"],
+["How many legs does a spider have?","8","6","10","12"],
+["Which animal is known for its black and white stripes?","Zebra","Giraffe","Panda","Tiger"],
+["What is the largest internal organ in the human body?","Liver","Heart","Lung","Stomach"],
+["Which season comes after spring?","Summer","Winter","Autumn","Monsoon"],
+["Which country is famous for the pyramids of Giza?","Egypt","Greece","Mexico","India"],
+["What is the name of the galaxy containing our solar system?","Milky Way","Andromeda","Whirlpool","Sombrero"],
+["How many minutes are there in one hour?","60","30","90","100"],
+["Which material is made from the cocoon of silkworms?","Silk","Cotton","Wool","Linen"],
+["Which animal is the tallest living land animal?","Giraffe","Elephant","Ostrich","Camel"],
+["What is the largest bone in the human body?","Femur","Tibia","Humerus","Fibula"],
+["Which part of a plant usually absorbs water from soil?","Roots","Flowers","Fruits","Leaves"],
+["Which famous ship sank on its maiden voyage in 1912?","Titanic","Britannic","Queen Mary","Mayflower"],
+["Which gas is most abundant in Earth's atmosphere?","Nitrogen","Oxygen","Carbon dioxide","Hydrogen"],
+["What is the name of a baby frog?","Tadpole","Cub","Calf","Pup"],
+["Which day comes after Friday?","Saturday","Thursday","Sunday","Monday"]
+
+];
+
+
+/* ==================================
+   50 COUNTRY AND CAPITAL QUESTIONS
+================================== */
+
+const countryCapitals = [
+
+["India","New Delhi"],
+["France","Paris"],
+["Japan","Tokyo"],
+["Australia","Canberra"],
+["Canada","Ottawa"],
+["Brazil","Brasilia"],
+["Germany","Berlin"],
+["Italy","Rome"],
+["Spain","Madrid"],
+["Portugal","Lisbon"],
+["China","Beijing"],
+["South Korea","Seoul"],
+["Thailand","Bangkok"],
+["Nepal","Kathmandu"],
+["Bhutan","Thimphu"],
+["Bangladesh","Dhaka"],
+["Pakistan","Islamabad"],
+["Sri Lanka","Sri Jayawardenepura Kotte"],
+["Russia","Moscow"],
+["United Kingdom","London"],
+["United States","Washington, D.C."],
+["Mexico","Mexico City"],
+["Argentina","Buenos Aires"],
+["Chile","Santiago"],
+["Peru","Lima"],
+["Egypt","Cairo"],
+["Kenya","Nairobi"],
+["Nigeria","Abuja"],
+["Morocco","Rabat"],
+["Ghana","Accra"],
+["Turkey","Ankara"],
+["Greece","Athens"],
+["Sweden","Stockholm"],
+["Norway","Oslo"],
+["Finland","Helsinki"],
+["Denmark","Copenhagen"],
+["Netherlands","Amsterdam"],
+["Belgium","Brussels"],
+["Switzerland","Bern"],
+["Austria","Vienna"],
+["Poland","Warsaw"],
+["Ukraine","Kyiv"],
+["Saudi Arabia","Riyadh"],
+["United Arab Emirates","Abu Dhabi"],
+["Qatar","Doha"],
+["Singapore","Singapore"],
+["Malaysia","Kuala Lumpur"],
+["Indonesia","Jakarta"],
+["Vietnam","Hanoi"],
+["New Zealand","Wellington"]
+
+];
+
+
+/* ==================================
+   BUILD THE 200-QUESTION BANK
+================================== */
+
+let questionBank = [];
+
+// Add 50 general knowledge questions.
+
+generalQuestions.forEach((q, index) => {
+
+    questionBank.push({
+        id: "general_" + index,
+        question: q[0],
+        correct: q[1],
+        wrong: [q[2], q[3], q[4]],
+        category: "General Knowledge"
+    });
+
+});
+
+
+// Add 50 country and capital questions.
+
+countryCapitals.forEach((item, index) => {
+
+    const wrongCapitals = countryCapitals
+        .filter((country, i) => i !== index)
+        .map(country => country[1]);
+
+    const shuffledWrong = shuffleArray(wrongCapitals).slice(0, 3);
+
+    questionBank.push({
+        id: "capital_" + index,
+        question: "What is the capital of " + item[0] + "?",
+        correct: item[1],
+        wrong: shuffledWrong,
+        category: "Countries & Capitals"
+    });
+
+});
+
+
+// Add 50 addition questions.
+
+for (let i = 0; i < 50; i++) {
+
+    const a = 10 + i;
+    const b = 5 + ((i * 7) % 40);
+    const answer = a + b;
+
+    questionBank.push({
+        id: "addition_" + i,
+        question: "What is " + a + " + " + b + "?",
+        correct: String(answer),
+        wrong: [
+            String(answer + 2),
+            String(answer - 3),
+            String(answer + 5)
+        ],
+        category: "Maths"
+    });
+
+}
+
+
+// Add 50 multiplication questions.
+
+for (let i = 0; i < 50; i++) {
+
+    const a = 11 + Math.floor(i / 5);
+    const b = 2 + (i % 5);
+    const answer = a * b;
+
+    questionBank.push({
+        id: "multiplication_" + i,
+        question: "What is " + a + " × " + b + "?",
+        correct: String(answer),
+        wrong: [
+            String(answer + 4),
+            String(answer - 2),
+            String(answer + 7)
+        ],
+        category: "Maths"
+    });
+
+}
+
+
+/* ==================================
+   FAKE QUIZ GAME LOGIC
+================================== */
+
+let usedQuestions = new Set();
+let currentRound = [];
+let currentQuestionIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function shuffleArray(array) {
+
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [result[i], result[j]] = [result[j], result[i]];
+
+    }
+
+    return result;
+}
+
+
+// Open Fake Quiz.
+
+function openQuiz() {
+
+    document.getElementById("homeScreen").style.display = "none";
+    document.getElementById("gameScreen").style.display = "none";
+    document.getElementById("quizScreen").style.display = "block";
+
+    startQuizRound();
+}
+
+
+// Start a new round of 10 random questions.
+
+function startQuizRound() {
+
+    // If fewer than 10 unused questions remain,
+    // reset the question bank.
+
+    if (questionBank.length - usedQuestions.size < 10) {
+
+        usedQuestions.clear();
+
+    }
+
+    const availableQuestions = questionBank.filter(q => {
+        return !usedQuestions.has(q.id);
+    });
+
+    currentRound = shuffleArray(availableQuestions).slice(0, 10);
+
+    currentRound.forEach(q => {
+        usedQuestions.add(q.id);
+    });
+
+    currentQuestionIndex = 0;
+    quizScore = 0;
+
+    document.getElementById("quizPlaying").style.display = "block";
+    document.getElementById("quizResult").style.display = "none";
+
+    document.getElementById("quizScore").textContent = quizScore;
+
+    showQuizQuestion();
+}
+
+
+// Display current question.
+
+function showQuizQuestion() {
+
+    quizAnswered = false;
+
+    const q = currentRound[currentQuestionIndex];
+
+    document.getElementById("questionNumber").textContent =
+        currentQuestionIndex + 1;
+
+    document.getElementById("quizProgress").textContent =
+        "QUESTION " + (currentQuestionIndex + 1) + " OF 10";
+
+    document.getElementById("questionCategory").textContent =
+        q.category;
+
+    document.getElementById("questionText").textContent =
+        q.question;
+
+    document.getElementById("answerFeedback").textContent = "";
+
+    document.getElementById("nextQuestion").style.display = "none";
+
+    const options = shuffleArray([
+        q.correct,
+        ...q.wrong
+    ]);
+
+    const container = document.getElementById("answerOptions");
+
+    container.innerHTML = "";
+
+    options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer-option";
+        button.textContent = option;
+        button.type = "button";
+
+        button.addEventListener("click", () => {
+            chooseAnswer(button, option, q);
+        });
+
+        container.appendChild(button);
+
+    });
+
+}
+
+
+// Player chooses an answer.
+
+function chooseAnswer(button, selectedAnswer, question) {
+
+    if (quizAnswered) return;
+
+    quizAnswered = true;
+
+    const buttons = document.querySelectorAll(".answer-option");
+
+    buttons.forEach(btn => {
+
+        btn.disabled = true;
+
+        if (btn.textContent === question.correct) {
+            btn.classList.add("correct");
+        }
+
+    });
+
+    if (selectedAnswer === question.correct) {
+
+        quizScore++;
+
+        document.getElementById("quizScore").textContent = quizScore;
+
+        document.getElementById("answerFeedback").textContent =
+            "✅ Correct! +1 point";
+
+    } else {
+
+        button.classList.add("wrong");
+
+        document.getElementById("answerFeedback").textContent =
+            "❌ Wrong answer! Correct answer: " + question.correct;
+
+    }
+
+    document.getElementById("nextQuestion").style.display = "inline-block";
+
+    if (currentQuestionIndex === 9) {
+
+        document.getElementById("nextQuestion").textContent =
+            "SEE MY RESULT";
+
+    } else {
+
+        document.getElementById("nextQuestion").textContent =
+            "NEXT QUESTION →";
+
+    }
+
+}
+
+
+// Move to the next question.
+
+function nextQuizQuestion() {
+
+    if (!quizAnswered) return;
+
+    currentQuestionIndex++;
+
+    if (currentQuestionIndex >= 10) {
+
+        finishQuizRound();
+
+    } else {
+
+        showQuizQuestion();
+
+    }
+
+}
+
+
+// Finish the round.
+
+function finishQuizRound() {
+
+    document.getElementById("quizPlaying").style.display = "none";
+    document.getElementById("quizResult").style.display = "block";
+
+    document.getElementById("finalQuizScore").textContent = quizScore;
+
+    let message = "";
+
+    if (quizScore === 10) {
+        message = "Perfect score! You're a genius! 🏆";
+    } else if (quizScore >= 8) {
+        message = "Amazing work! You're really smart! 🔥";
+    } else if (quizScore >= 5) {
+        message = "Good job! Can you do even better? 👍";
+    } else {
+        message = "Keep practising! Try another round! 💪";
+    }
+
+    document.getElementById("quizMessage").textContent = message;
+
+}
+
+
+// Share Fake Quiz score.
+
+function shareQuizScore() {
+
+    const message =
+        "I scored " + quizScore +
+        "/10 in Fake Quiz on PlayPop! Can you beat me?";
+
+    if (navigator.share) {
+
+        navigator.share({
+            title: "PlayPop Fake Quiz",
+            text: message,
+            url: window.location.href
+        }).catch(() => {});
+
+    } else {
+
+        prompt(
+            "Copy and share your score:",
+            message + " " + window.location.href
+        );
+
+    }
+
+}
+
+
+// Return to home.
+
+function quizGoHome() {
+
+    document.getElementById("quizScreen").style.display = "none";
+    document.getElementById("homeScreen").style.display = "block";
 
 }
 
