@@ -2,275 +2,231 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PlayPop - Play. Laugh. Repeat.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>PlayPop - Mini Game Arcade</title>
 
 <style>
 * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
 }
 
-html {
-    touch-action: manipulation;
+html,body {
+    margin:0;
+    padding:0;
+    background:#101024;
+    color:white;
+    font-family:Arial,sans-serif;
+    touch-action:manipulation;
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #101024;
-    color: white;
-    text-align: center;
-}
+body { text-align:center; }
 
 header {
-    padding: 22px 15px;
-    background: #191936;
-    border-bottom: 1px solid #303052;
+    background:#191936;
+    padding:20px;
+    border-bottom:1px solid #34345b;
 }
 
 .logo {
-    font-size: 32px;
-    font-weight: 900;
-    color: #ffcf56;
+    font-size:32px;
+    font-weight:900;
+    color:#ffcf56;
 }
 
 .tagline {
-    color: #b9b9d5;
-    margin-top: 5px;
-    font-size: 13px;
+    color:#aaaacb;
+    font-size:13px;
+    margin-top:5px;
 }
 
 .container {
-    max-width: 650px;
-    margin: auto;
-    padding: 20px 15px 45px;
+    max-width:700px;
+    margin:auto;
+    padding:20px 14px 50px;
 }
 
-h1 {
-    font-size: 29px;
-    margin-bottom: 8px;
-}
+h1 { font-size:27px; }
 
 .subtitle {
-    color: #b9b9d5;
-    line-height: 1.5;
+    color:#b9b9d5;
+    line-height:1.5;
 }
 
-.games {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 15px;
-    margin-top: 25px;
+.game-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    margin-top:25px;
 }
 
-.game-card {
-    background: #202044;
-    padding: 23px;
-    border-radius: 20px;
-    text-align: left;
-    border: 1px solid #35355f;
+.card {
+    background:#202044;
+    border:1px solid #39395e;
+    border-radius:17px;
+    padding:16px 10px;
+    min-width:0;
 }
 
-.game-icon {
-    font-size: 38px;
+.card-icon { font-size:35px; }
+
+.card h3 {
+    font-size:15px;
+    margin:10px 0 5px;
 }
 
-.game-card h2 {
-    margin: 10px 0 7px;
-}
-
-.game-card p {
-    color: #c0c0d8;
-    font-size: 14px;
-    line-height: 1.5;
+.card p {
+    color:#aaaacb;
+    font-size:11px;
+    min-height:28px;
+    line-height:1.4;
 }
 
 button {
-    border: none;
-    border-radius: 13px;
-    padding: 14px 20px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    touch-action: manipulation;
-    user-select: none;
-    -webkit-user-select: none;
+    border:0;
+    border-radius:12px;
+    padding:13px 17px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
 }
 
-.play-btn {
-    background: #ffcf56;
-    color: #19152c;
-    width: 100%;
-    margin-top: 10px;
+.play {
+    width:100%;
+    background:#ffcf56;
+    color:#17172d;
+    margin-top:8px;
 }
 
-.secondary-btn {
-    background: #36365e;
-    color: white;
-    margin: 5px;
+.secondary {
+    background:#38385f;
+    color:white;
+    margin:5px;
 }
 
-.game-screen {
-    display: none;
-    background: #202044;
-    padding: 22px 16px;
-    border-radius: 20px;
-    margin-top: 20px;
-    border: 1px solid #38385e;
+.screen {
+    display:none;
+    background:#202044;
+    border:1px solid #39395e;
+    border-radius:20px;
+    padding:17px;
+    margin-top:20px;
 }
 
-.back-btn {
-    background: transparent;
-    color: #ffcf56;
-    padding: 8px 0;
-    margin-bottom: 12px;
+.back {
+    display:block;
+    background:none;
+    color:#ffcf56;
+    padding:5px;
 }
 
-.timer-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    margin: 20px 0;
+.stats {
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:15px 0;
 }
 
-.timer-options button {
-    background: #36365e;
-    color: white;
-    padding: 12px 17px;
+.stat {
+    background:#38385f;
+    padding:10px 13px;
+    border-radius:10px;
+    font-size:14px;
+    font-weight:bold;
 }
 
-.timer-options button.selected {
-    background: #ffcf56;
-    color: #19152c;
+#arena {
+    min-height:230px;
+    background:#17172f;
+    border-radius:17px;
+    margin:15px 0;
+    padding:15px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    overflow:hidden;
+    position:relative;
 }
 
-.big-button {
-    width: 100%;
-    min-height: 115px;
-    font-size: 25px;
-    margin-top: 18px;
-    background: #ffcf56;
-    color: #19152c;
+#arena button {
+    min-width:65px;
+    min-height:55px;
 }
 
-.score {
-    font-size: 22px;
-    font-weight: bold;
-    margin: 15px 0;
+.action {
+    background:#ffcf56;
+    color:#17172d;
 }
 
-.game-message {
-    color: #c5c5dc;
-    line-height: 1.5;
-    min-height: 25px;
+.danger {
+    background:#e94d62;
+    color:white;
 }
 
-.quiz-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    margin: 12px 0;
-    flex-wrap: wrap;
+.good {
+    background:#24a879;
+    color:white;
 }
 
-.quiz-stat {
-    background: #36365e;
-    padding: 10px 13px;
-    border-radius: 10px;
-    font-weight: bold;
-    font-size: 14px;
+.info {
+    color:#c4c4dd;
+    min-height:28px;
+    line-height:1.5;
 }
 
-.progress {
-    width: 100%;
-    height: 9px;
-    background: #39395d;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 17px 0;
+.big {
+    font-size:30px;
+    font-weight:900;
 }
 
-.progress-bar {
-    height: 100%;
-    width: 0%;
-    background: #ffcf56;
-    transition: width .3s;
+.target {
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    font-size:25px;
 }
 
-.quiz-category {
-    color: #ffcf56;
-    font-size: 13px;
-    font-weight: bold;
-    margin: 12px 0;
-    text-transform: uppercase;
+.answer-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    width:100%;
 }
 
-.question {
-    font-size: 23px;
-    line-height: 1.4;
-    font-weight: bold;
-    margin: 20px 0;
-    min-height: 85px;
+.answer-grid button {
+    min-width:0;
+    min-height:65px;
 }
 
-.answers {
-    display: grid;
-    gap: 10px;
+.hidden { display:none!important; }
+
+.result {
+    padding:20px 5px;
 }
 
-.answer-btn {
-    background: #36365e;
-    color: white;
-    width: 100%;
-    text-align: left;
-    min-height: 54px;
-    font-size: 15px;
-    line-height: 1.3;
-}
+.result-icon { font-size:65px; }
 
-.answer-btn.correct {
-    background: #168b58;
-}
-
-.answer-btn.wrong {
-    background: #b83b51;
-}
-
-.answer-btn:disabled {
-    cursor: default;
-    opacity: 1;
-}
-
-.quiz-feedback {
-    min-height: 48px;
-    margin: 14px 0;
-    font-weight: bold;
-    line-height: 1.5;
-}
-
-.next-btn {
-    width: 100%;
-    background: #ffcf56;
-    color: #19152c;
-    display: none;
-}
-
-.result-emoji {
-    font-size: 65px;
-    margin: 15px;
-}
-
-.result-title {
-    color: #ffcf56;
-    font-size: 27px;
+.best {
+    color:#ffcf56;
+    margin:12px;
 }
 
 footer {
-    padding: 20px;
-    color: #777794;
-    font-size: 12px;
+    padding:20px;
+    color:#777794;
+    font-size:12px;
+}
+
+@media(max-width:360px) {
+    .game-grid { gap:8px; }
+    .card { padding:12px 7px; }
+    .card h3 { font-size:13px; }
 }
 </style>
 </head>
@@ -279,873 +235,892 @@ footer {
 
 <header>
     <div class="logo">🎮 PlayPop</div>
-    <div class="tagline">Play. Laugh. Repeat.</div>
+    <div class="tagline">Play. Laugh. Compete. Repeat.</div>
 </header>
 
 <div class="container">
 
-<div id="homeScreen">
+<section id="home">
     <h1>Welcome to PlayPop!</h1>
-    <p class="subtitle">Tiny games. Big fun. Challenge yourself!</p>
+    <p class="subtitle">20 mini-games. Endless challenges. How good are you?</p>
 
-    <div class="games">
+    <div class="game-grid" id="gameGrid"></div>
+</section>
 
-        <div class="game-card">
-            <div class="game-icon">🤪</div>
-            <h2>Fake Quiz</h2>
-            <p>Trick questions, hilarious riddles and mind traps. Think carefully... or don't!</p>
-            <button class="play-btn" onclick="openQuiz()">PLAY NOW 🚀</button>
-        </div>
+<section id="gameScreen" class="screen">
+    <button class="back" onclick="goHome()">← Back to Games</button>
 
-        <div class="game-card">
-            <div class="game-icon">🚫</div>
-            <h2>Don't Press!</h2>
-            <p>Follow the instructions. But don't let the button trick you!</p>
-            <button class="play-btn" onclick="openDontPress()">PLAY NOW 🎯</button>
-        </div>
+    <h1 id="gameTitle"></h1>
+    <p class="subtitle" id="gameDescription"></p>
 
-        <div class="game-card">
-            <div class="game-icon">⚡</div>
-            <h2>Perfect Timing</h2>
-            <p>Coming soon! Test your reflexes and timing.</p>
-            <button class="play-btn" disabled style="opacity:.5">COMING SOON</button>
-        </div>
-
-        <div class="game-card">
-            <div class="game-icon">👶</div>
-            <h2>Don't Wake Baby</h2>
-            <p>Coming soon! Try not to wake the sleeping baby.</p>
-            <button class="play-btn" disabled style="opacity:.5">COMING SOON</button>
-        </div>
-
-    </div>
-</div>
-
-<!-- DON'T PRESS GAME -->
-
-<div id="dontPressScreen" class="game-screen">
-    <button class="back-btn" onclick="goHome()">← Back to Games</button>
-
-    <h1>🚫 Don't Press!</h1>
-    <p class="subtitle">Follow the instructions. Don't get fooled!</p>
-
-    <div id="dpSetup">
-        <h3>Choose your game time</h3>
-        <div class="timer-options">
-            <button class="selected" onclick="setDPTime(20,this)">20 sec</button>
-            <button onclick="setDPTime(40,this)">40 sec</button>
-            <button onclick="setDPTime(60,this)">60 sec</button>
-            <button onclick="setDPTime(120,this)">120 sec</button>
-        </div>
-        <button class="play-btn" onclick="startDP()">START GAME</button>
+    <div class="stats">
+        <div class="stat">⏱ <span id="time">30</span></div>
+        <div class="stat">⭐ <span id="score">0</span></div>
+        <div class="stat">🏆 <span id="best">0</span></div>
     </div>
 
-    <div id="dpPlaying" style="display:none">
-        <div class="quiz-top">
-            <div class="quiz-stat">⏱ <span id="dpTime">20</span>s</div>
-            <div class="quiz-stat">⭐ Score: <span id="dpScore">0</span></div>
-        </div>
+    <div id="arena"></div>
+    <p class="info" id="message" aria-live="polite"></p>
 
-        <h2 id="dpInstruction">TAP THE BUTTON</h2>
-        <p class="game-message" id="dpMessage">Let's see how smart you are!</p>
+    <button id="startButton" class="play" onclick="startGame()">START GAME</button>
 
-        <button class="big-button" id="gameButton">TAP ME!</button>
+    <div id="result" class="result hidden">
+        <div class="result-icon" id="resultIcon">🏆</div>
+        <h2 id="resultTitle">Game Over!</h2>
+        <h1 id="resultScore">0</h1>
+        <p class="best" id="resultBest"></p>
+        <button class="play" onclick="startGame()">PLAY AGAIN</button>
+        <button class="secondary" onclick="shareScore()">SHARE SCORE</button>
     </div>
-
-    <div id="dpOver" style="display:none">
-        <h2>⏰ Time's Up!</h2>
-        <div class="result-emoji">🏆</div>
-        <h2>Your score: <span id="dpFinalScore">0</span></h2>
-        <button class="play-btn" onclick="restartDP()">PLAY AGAIN</button>
-        <button class="secondary-btn" onclick="shareDP()">SHARE SCORE</button>
-    </div>
-</div>
-
-<!-- FAKE QUIZ GAME -->
-
-<div id="quizScreen" class="game-screen">
-    <button class="back-btn" onclick="goHome()">← Back to Games</button>
-
-    <div id="quizStart">
-        <div class="result-emoji">🤪</div>
-        <h1>Fake Quiz</h1>
-        <p class="subtitle">200 questions. 10 questions per round. 15 seconds each.</p>
-        <p class="subtitle">Can you beat the trick questions without overthinking?</p>
-        <button class="play-btn" onclick="startQuiz()">LET'S PLAY! 🎉</button>
-    </div>
-
-    <div id="quizPlaying" style="display:none">
-
-        <div class="quiz-top">
-            <div class="quiz-stat">Question <span id="qNumber">1</span>/10</div>
-            <div class="quiz-stat">⏱ <span id="qTimer">15</span>s</div>
-            <div class="quiz-stat">⭐ <span id="qScore">0</span></div>
-        </div>
-
-        <div class="progress">
-            <div class="progress-bar" id="qProgress"></div>
-        </div>
-
-        <div class="quiz-category" id="qCategory">TRICK QUESTION</div>
-
-        <div class="question" id="qText"></div>
-
-        <div class="answers" id="qAnswers"></div>
-
-        <div class="quiz-feedback" id="qFeedback"></div>
-
-        <button class="next-btn" id="nextQuestion" onclick="nextQuizQuestion()">NEXT QUESTION ➜</button>
-    </div>
-
-    <div id="quizResult" style="display:none">
-        <div class="result-emoji" id="resultEmoji">🏆</div>
-        <h2 class="result-title" id="resultTitle">Genius!</h2>
-        <h1><span id="finalQuizScore">0</span>/10</h1>
-        <p class="subtitle" id="resultMessage"></p>
-        <p id="streakResult"></p>
-        <button class="play-btn" onclick="startQuiz()">PLAY ANOTHER ROUND 🔥</button>
-        <button class="secondary-btn" onclick="shareQuizScore()">SHARE SCORE</button>
-    </div>
-</div>
+</section>
 
 </div>
 
-<footer>© PlayPop | More games coming soon!</footer>
+<footer>© PlayPop | Challenge your friends!</footer>
 
 <script>
 
-/* ------------------------------
-   HOME NAVIGATION
---------------------------------*/
+/* =================================
+   GAME DATA
+================================= */
 
-function goHome() {
-    stopQuizTimer();
-    stopDPTimer();
-
-    document.getElementById("homeScreen").style.display = "block";
-    document.getElementById("quizScreen").style.display = "none";
-    document.getElementById("dontPressScreen").style.display = "none";
-}
-
-function openQuiz() {
-    document.getElementById("homeScreen").style.display = "none";
-    document.getElementById("quizScreen").style.display = "block";
-    document.getElementById("dontPressScreen").style.display = "none";
-}
-
-function openDontPress() {
-    document.getElementById("homeScreen").style.display = "none";
-    document.getElementById("quizScreen").style.display = "none";
-    document.getElementById("dontPressScreen").style.display = "block";
-}
-
-/* ------------------------------
-   DON'T PRESS GAME
---------------------------------*/
-
-let dpDuration = 20;
-let dpRemaining = 20;
-let dpScore = 0;
-let dpInterval = null;
-let dpCorrectAction = "";
-let dpRunning = false;
-
-const dpInstructions = [
-    {text:"TAP THE BUTTON", action:"tap"},
-    {text:"DON'T TAP THE BUTTON", action:"avoid"},
-    {text:"TAP THE BUTTON TWICE", action:"twice"},
-    {text:"WAIT... NOW TAP!", action:"tap"},
-    {text:"DON'T LISTEN TO ME. TAP!", action:"avoid"},
-    {text:"TAP ME IF YOU DARE!", action:"tap"},
-    {text:"HANDS OFF THE BUTTON!", action:"avoid"},
-    {text:"TAP THE BUTTON!", action:"tap"}
+const games = [
+["speed","⚡","Speed Rush","Tap as many targets as possible."],
+["red","🔴","Don't Touch Red","Tap green. Avoid red."],
+["reaction","🚦","Reaction Master","Wait for green and react."],
+["fingers","👆","Lightning Fingers","Tap as fast as you can."],
+["memory","🧠","Memory Master","Remember the colour sequence."],
+["number","🔢","Number Ninja","Remember the number."],
+["emoji","😵","Emoji Memory","Remember the emoji sequence."],
+["odd","👀","Odd One Out","Find the different emoji."],
+["ball","🏀","Keep It Up","Keep the ball in the air."],
+["catch","🍎","Catch Master","Catch fruits. Avoid bombs."],
+["stack","🏗️","Perfect Stack","Stop the moving block."],
+["traffic","🚗","Traffic Dodge","Avoid incoming traffic."],
+["whack","🔨","Whack Attack","Hit the appearing character."],
+["swipe","🥷","Swipe Ninja","Hit targets. Avoid bombs."],
+["gravity","🌍","Gravity Flip","Flip gravity to dodge."],
+["color","🌈","Color Confusion","Choose the correct colour."],
+["pattern","🧩","Pattern Breaker","Complete the sequence."],
+["knife","🎯","Knife Hit Challenge","Hit the rotating target."],
+["balance","🥚","Don't Drop It","Keep your balance."],
+["panic","🤯","Emoji Panic","Follow changing instructions."]
 ];
 
-function setDPTime(seconds,button) {
-    dpDuration = seconds;
-    document.querySelectorAll("#dpSetup .timer-options button").forEach(b => b.classList.remove("selected"));
-    button.classList.add("selected");
-}
+const descriptions = {
+speed:"Tap every target before it disappears.",
+red:"Tap green circles and avoid red circles.",
+reaction:"Wait for green. Tap as quickly as possible.",
+fingers:"Tap the button as many times as you can.",
+memory:"Watch the sequence and repeat it.",
+number:"Remember the number shown on screen.",
+emoji:"Remember the order of the emojis.",
+odd:"Find the emoji that is different.",
+ball:"Tap to keep your ball bouncing.",
+catch:"Move your basket to catch falling fruit.",
+stack:"Stop the moving block at the right moment.",
+traffic:"Choose a lane and avoid cars.",
+whack:"Hit the characters as they appear.",
+swipe:"Tap targets and avoid bombs.",
+gravity:"Flip gravity to dodge obstacles.",
+color:"Follow the colour instruction.",
+pattern:"Find the missing item in the pattern.",
+knife:"Hit the target without hitting the knife.",
+balance:"Keep the object balanced.",
+panic:"Follow the changing emoji instructions."
+};
 
-function startDP() {
-    dpScore = 0;
-    dpRemaining = dpDuration;
-    dpRunning = true;
+const gameGrid=document.getElementById("gameGrid");
 
-    document.getElementById("dpSetup").style.display = "none";
-    document.getElementById("dpPlaying").style.display = "block";
-    document.getElementById("dpOver").style.display = "none";
-
-    document.getElementById("dpScore").textContent = dpScore;
-    document.getElementById("dpTime").textContent = dpRemaining;
-
-    nextDPInstruction();
-
-    stopDPTimer();
-
-    dpInterval = setInterval(() => {
-        dpRemaining--;
-        document.getElementById("dpTime").textContent = dpRemaining;
-
-        if (dpRemaining <= 0) {
-            endDP();
-        }
-    },1000);
-}
-
-function nextDPInstruction() {
-    const item = dpInstructions[Math.floor(Math.random()*dpInstructions.length)];
-
-    dpCorrectAction = item.action;
-    document.getElementById("dpInstruction").textContent = item.text;
-    document.getElementById("dpMessage").textContent = "Read carefully!";
-
-    const btn = document.getElementById("gameButton");
-    btn.textContent = "TAP ME!";
-    btn.style.background = "#ffcf56";
-}
-
-let dpTapCount = 0;
-
-document.getElementById("gameButton").addEventListener("click",function() {
-    if (!dpRunning) return;
-
-    dpTapCount++;
-
-    if (dpCorrectAction === "tap") {
-        dpScore++;
-        document.getElementById("dpMessage").textContent = "Nice one! 😎";
-        updateDPScore();
-        nextDPInstruction();
-
-    } else if (dpCorrectAction === "avoid") {
-        dpScore = Math.max(0,dpScore-1);
-        document.getElementById("dpMessage").textContent = "Oops! You fell for it! 😂";
-        updateDPScore();
-        nextDPInstruction();
-
-    } else if (dpCorrectAction === "twice") {
-        if (dpTapCount >= 2) {
-            dpScore++;
-            updateDPScore();
-            nextDPInstruction();
-        } else {
-            document.getElementById("dpMessage").textContent = "Tap one more time!";
-        }
-    }
-
-    if (dpCorrectAction !== "twice") dpTapCount = 0;
-    if (dpCorrectAction === "twice" && dpTapCount >= 2) dpTapCount = 0;
+games.forEach(g=>{
+    const card=document.createElement("div");
+    card.className="card";
+    card.innerHTML=`
+        <div class="card-icon">${g[1]}</div>
+        <h3>${g[2]}</h3>
+        <p>${g[3]}</p>
+        <button class="play">PLAY</button>
+    `;
+    card.querySelector("button").addEventListener("click",()=>openGame(g[0]));
+    gameGrid.appendChild(card);
 });
 
-function updateDPScore() {
-    document.getElementById("dpScore").textContent = dpScore;
+/* =================================
+   GAME ENGINE
+================================= */
+
+let current="";
+let score=0;
+let seconds=30;
+let interval=null;
+let running=false;
+let best=0;
+let round=0;
+let step=0;
+let sequence=[];
+let expected=[];
+let position=0;
+let lane=1;
+let direction=1;
+let balance=0;
+let targetCount=0;
+let currentAnswer="";
+let reactionReady=false;
+let reactionStart=0;
+let actionCount=0;
+let gameData={};
+
+const arena=document.getElementById("arena");
+const message=document.getElementById("message");
+
+function openGame(id){
+    current=id;
+    document.getElementById("home").style.display="none";
+    document.getElementById("gameScreen").style.display="block";
+    document.getElementById("gameTitle").textContent=games.find(g=>g[0]===id)[2];
+    document.getElementById("gameDescription").textContent=descriptions[id];
+    best=Number(localStorage.getItem("playpop_"+id)||0);
+    document.getElementById("best").textContent=best;
+    document.getElementById("score").textContent=0;
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("startButton").classList.remove("hidden");
+    document.getElementById("startButton").textContent="START GAME";
+    arena.innerHTML="Ready for a challenge?";
+    message.textContent="Press Start when you're ready.";
 }
 
-function stopDPTimer() {
-    if (dpInterval) clearInterval(dpInterval);
-    dpInterval = null;
+function goHome(){
+    stopGame();
+    document.getElementById("gameScreen").style.display="none";
+    document.getElementById("home").style.display="block";
 }
 
-function endDP() {
-    dpRunning = false;
-    stopDPTimer();
+function startGame(){
+    stopGame();
 
-    document.getElementById("dpPlaying").style.display = "none";
-    document.getElementById("dpOver").style.display = "block";
-    document.getElementById("dpFinalScore").textContent = dpScore;
-}
+    score=0;
+    seconds=30;
+    round=0;
+    step=0;
+    position=0;
+    lane=1;
+    direction=1;
+    balance=0;
+    targetCount=0;
+    actionCount=0;
+    running=true;
+    reactionReady=false;
+    gameData={};
 
-function restartDP() {
-    document.getElementById("dpOver").style.display = "none";
-    document.getElementById("dpSetup").style.display = "block";
-}
+    document.getElementById("score").textContent=0;
+    document.getElementById("time").textContent=seconds;
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("startButton").classList.add("hidden");
 
-function shareDP() {
-    shareText("I scored "+dpScore+" in Don't Press! on PlayPop. Can you beat me?");
-}
+    message.textContent="Good luck!";
 
-/* ------------------------------
-   FAKE QUIZ QUESTION BANK
---------------------------------*/
+    prepareGame();
 
-const questionData = [
+    interval=setInterval(()=>{
+        if(!running)return;
+        seconds--;
+        document.getElementById("time").textContent=seconds;
 
-/* 50 TRICK QUESTIONS */
-
-["How many months have 28 days?","All 12 months"],
-["If you overtake the person in second place, what place are you in?","Second place"],
-["What gets bigger the more you take away from it?","A hole"],
-["How many animals did Moses take on the ark?","None, it was Noah"],
-["What has hands but cannot clap?","A clock"],
-["A plane crashes on the border. Where do they bury survivors?","You don't bury survivors"],
-["What goes up but never comes down?","Your age"],
-["If you have 3 apples and take away 2, how many do you have?","2 apples"],
-["What can you catch but not throw?","A cold"],
-["What has one eye but cannot see?","A needle"],
-["What is always in front of you but cannot be seen?","The future"],
-["What has a neck but no head?","A bottle"],
-["Which is heavier: 1 kg of iron or 1 kg of cotton?","They weigh the same"],
-["What has many teeth but cannot bite?","A comb"],
-["How far can a dog run into the forest?","Halfway"],
-["What has words but never speaks?","A book"],
-["What can travel around the world while staying in one corner?","A postage stamp"],
-["What has a face and two hands but no arms or legs?","A clock"],
-["What comes down but never goes up?","Rain"],
-["What is full of holes but still holds water?","A sponge"],
-["What has four wheels and flies?","A garbage truck"],
-["What can you break without touching it?","A promise"],
-["What has a bottom at the top?","Your legs"],
-["What belongs to you but others use it more?","Your name"],
-["What starts with T, ends with T and has T inside?","A teapot"],
-["How many sides does a circle have?","Two: inside and outside"],
-["What has cities but no houses?","A map"],
-["What gets sharper the more you use it?","Your brain"],
-["What has 13 hearts but no other organs?","A deck of cards"],
-["What can you hold without using your hands?","Your breath"],
-["What has a thumb and four fingers but is not alive?","A glove"],
-["What runs but never walks?","A river"],
-["What has branches but no fruit or leaves?","A bank"],
-["What has an end but no beginning?","A stick"],
-["What has a ring but no finger?","A telephone"],
-["What can fill a room but takes up no space?","Light"],
-["What is easy to lift but hard to throw?","A feather"],
-["What goes through towns and over hills but never moves?","A road"],
-["What has legs but cannot walk?","A table"],
-["What is always coming but never arrives?","Tomorrow"],
-["What has a head and a tail but no body?","A coin"],
-["What has keys but no locks?","A piano"],
-["What has a bed but never sleeps?","A river"],
-["What can be cracked, made, told and played?","A joke"],
-["What is black when clean and white when dirty?","A blackboard"],
-["What has a spine but no bones?","A book"],
-["What gets wet while drying?","A towel"],
-["What has an eye but no face?","A storm"],
-["What has a bark but no bite?","A tree"],
-["What can you hear but not touch or see?","Your voice"]
-
-];
-
-/* 50 FUNNY RIDDLES */
-
-const riddleData = [
-
-["What gets wetter the more it dries?","A towel"],
-["What has four legs but cannot walk?","A table"],
-["Why did the bicycle fall over?","It was two-tired"],
-["What kind of room has no doors or windows?","A mushroom"],
-["Why was the maths book sad?","It had too many problems"],
-["What has ears but cannot hear?","Corn"],
-["What did one wall say to the other wall?","I'll meet you at the corner"],
-["Why don't eggs tell jokes?","They might crack up"],
-["What has a head and a foot but no body?","A bed"],
-["Why did the computer go to the doctor?","It had a virus"],
-["What kind of tree can you carry in your hand?","A palm"],
-["Why did the banana go to the doctor?","It wasn't peeling well"],
-["What is orange and sounds like a parrot?","A carrot"],
-["Why can't your nose be 12 inches long?","Then it would be a foot"],
-["What did the ocean say to the beach?","Nothing, it just waved"],
-["Why did the cookie go to the hospital?","It felt crummy"],
-["What has a tongue but cannot talk?","A shoe"],
-["What kind of band never plays music?","A rubber band"],
-["Why did the tomato turn red?","It saw the salad dressing"],
-["What has a face but no eyes?","A clock"],
-["What do you call a sleeping dinosaur?","A dino-snore"],
-["Why did the scarecrow win an award?","He was outstanding in his field"],
-["What has a neck but no head?","A bottle"],
-["Why was the broom late?","It swept in"],
-["What do you call a bear with no teeth?","A gummy bear"],
-["What has a ring but no finger?","A phone"],
-["Why did the student eat his homework?","The teacher said it was a piece of cake"],
-["What is a cat's favourite colour?","Purr-ple"],
-["What do you call cheese that isn't yours?","Nacho cheese"],
-["Why did the orange stop rolling?","It ran out of juice"],
-["What kind of key opens a banana?","A monkey"],
-["What do you call a fake noodle?","An impasta"],
-["Why did the golfer bring two pairs of pants?","In case he got a hole in one"],
-["What do clouds wear under their clothes?","Thunderwear"],
-["What has a bottom at the top?","Your legs"],
-["What do you call a funny mountain?","Hill-arious"],
-["Why did the phone wear glasses?","It lost its contacts"],
-["What do you call a fish wearing a bowtie?","Sofishticated"],
-["Why was the belt arrested?","It held up some pants"],
-["What did the zero say to the eight?","Nice belt"],
-["What kind of dog can tell time?","A watchdog"],
-["Why did the picture go to jail?","It was framed"],
-["What is a ghost's favourite dessert?","I scream"],
-["What do you call a pig that knows karate?","A pork chop"],
-["Why did the music teacher need a ladder?","To reach the high notes"],
-["What do you call a dinosaur with an extensive vocabulary?","A thesaurus"],
-["Why did the egg hide?","It was a little chicken"],
-["What is a computer's favourite snack?","Microchips"],
-["What do you call a very small Valentine?","A valen-tiny"],
-["Why did the clock get kicked out?","It kept tocking"]
-
-];
-
-/* 50 MIND-BENDING QUESTIONS */
-
-const logicData = [
-
-["You enter a dark room with a candle, a lamp and a fireplace. You have one match. What do you light first?","The match"],
-["A farmer has 17 sheep. All but 9 run away. How many remain?","9"],
-["There are 5 fish in a tank. Two drown. How many are left?","5"],
-["A rooster lays an egg on a roof. Which way does it roll?","Roosters don't lay eggs"],
-["You have 10 chocolates and give away 3. How many do you have left?","7"],
-["A doctor gives you 3 pills and says take one every 30 minutes. How long until they're gone?","1 hour"],
-["Two fathers and two sons eat 3 burgers, one each. How is this possible?","They are grandfather, father and son"],
-["A man shaves several times a day but still has a beard. Who is he?","A barber"],
-["You have one match and enter a cold room. What do you light first?","The match"],
-["If yesterday was tomorrow, today would be Friday. What day is today?","Wednesday"],
-["A plane has 10 passengers. Five get off. How many pilots are left?","The question doesn't say"],
-["You see a boat full of people. It hasn't sunk, but you don't see a single person. Why?","Everyone is married"],
-["A man walks in the rain without an umbrella but his hair doesn't get wet. Why?","He is bald"],
-["What number becomes smaller when you turn it upside down?","9"],
-["If you multiply all numbers on a phone keypad, what is the result?","Zero"],
-["A room has four corners. A cat sits in each corner. Each cat sees three cats. How many cats?","4"],
-["You have 6 eggs. You break 2, cook 2 and eat 2. How many are left?","4"],
-["If 5 machines make 5 toys in 5 minutes, how long do 100 machines take to make 100 toys?","5 minutes"],
-["What comes next: 2, 4, 8, 16?","32"],
-["A man has 4 daughters. Each daughter has one brother. How many children?","5"],
-["What weighs more: a pound of feathers or a pound of bricks?","They weigh the same"],
-["You have 3 switches outside a room and one bulb inside. How can you identify its switch?","Use heat from the bulb"],
-["A bus driver goes the wrong way down a one-way street. Why isn't he stopped?","He is walking"],
-["If you have 8 oranges and take away 3, how many do you have?","3"],
-["A man pushes his car to a hotel and loses all his money. Why?","He is playing Monopoly"],
-["How many times can you subtract 10 from 100?","Once"],
-["What is the next number: 1, 1, 2, 3, 5, 8?","13"],
-["A girl has 7 brothers and each brother has one sister. How many children?","8"],
-["If 3 cats catch 3 mice in 3 minutes, how long for 100 cats to catch 100 mice?","3 minutes"],
-["You are in a race and pass the last person. What position are you in?","You cannot pass the last person"],
-["What is the smallest whole number that has the same number of letters as its value?","Four"],
-["A clock shows 3:15. What is the angle between its hands?","7.5 degrees"],
-["If a plane flies east, which direction does its smoke go?","Planes don't necessarily produce smoke"],
-["How many birthdays does the average person have?","One"],
-["What is the next letter: J, F, M, A, M, J?","J"],
-["A man has 10 birds. All but 2 fly away. How many remain?","2"],
-["If you have 4 corners and cut one off, how many corners remain?","5"],
-["What can you put in a bucket to make it lighter?","A hole"],
-["How many times does the digit 9 appear from 1 to 100?","20"],
-["A farmer has 10 cows. All but 7 leave. How many are left?","7"],
-["What is the next number: 3, 6, 12, 24?","48"],
-["If you are holding 5 apples and take 2, what do you have?","2 apples"],
-["What can go up a chimney down but not down a chimney up?","An umbrella"],
-["A man has 6 daughters, each has a brother. How many children?","7"],
-["What is the next number: 100, 90, 80, 70?","60"],
-["If a rooster is on a roof facing north, where does its egg roll?","Roosters don't lay eggs"],
-["How many animals of each species did Adam take on the ark?","None, it was Noah"],
-["If 2 is company and 3 is a crowd, what are 4 and 5?","9"],
-["What is always in the middle of March and April?","The letter R"],
-["If you throw a red stone into the blue sea, what does it become?","Wet"]
-
-];
-
-/* 50 FUNNY SITUATIONS */
-
-const funnyData = [
-
-["Your phone says it is tired. What should you do?","Put it on charge"],
-["A chicken challenges you to a dance battle. What do you do?","Accept the challenge"],
-["You find a penguin in your kitchen. What is your first question?","How did you get here?"],
-["Your alarm clock starts laughing at you. What do you do?","Unplug it"],
-["Your dog starts speaking English. What do you ask first?","Who's a good boy?"],
-["You wake up invisible. What's the first thing you do?","Check a mirror"],
-["Your fridge starts singing. What should you do?","Open it and check"],
-["A cat becomes your boss. What is your new job?","Serving the cat"],
-["You accidentally send a funny message to your boss. What now?","Pretend it was a joke"],
-["A banana calls you. What does it probably want?","To split"],
-["Your shoes start running away. What do you do?","Chase them"],
-["You find a dinosaur in your garden. What is the first thing you check?","Whether it's friendly"],
-["Your pillow asks for a holiday. What do you do?","Let it rest"],
-["A fish asks you for swimming lessons. What do you say?","You already know how!"],
-["Your mirror starts copying you badly. What do you do?","Make a silly face"],
-["A ghost asks for your Wi-Fi password. What do you do?","Ask it to pay the bill"],
-["You discover your bed has a secret button. What does it do?","Probably makes you sleep longer"],
-["Your alarm says five more minutes. What happens?","You wake up an hour later"],
-["Your socks disappear again. Where are they?","The washing machine universe"],
-["A duck follows you everywhere. What do you do?","Give it a name"],
-["Your laptop says it needs fresh air. What do you do?","Close unnecessary tabs"],
-["Your chair starts judging your weight. What do you do?","Get a new chair"],
-["You get trapped in a room full of mirrors. What do you see?","Too many versions of yourself"],
-["Your coffee starts giving you advice. What does it say?","Wake up"],
-["Your fan stops working on the hottest day. What do you do?","Complain dramatically"],
-["Your cat deletes your homework. Who is responsible?","The cat, obviously"],
-["You find a tiny door in your wall. What do you do?","Investigate carefully"],
-["Your fridge is empty except for a lemon. What's dinner?","Lemon-flavoured disappointment"],
-["Your shoes smell terrible. What is the solution?","Give them fresh air"],
-["Your phone battery reaches 1%. What do you do?","Start praying"],
-["You see your reflection blink late. What do you do?","Leave the bathroom"],
-["Your dog steals your food. What do you say?","We need to talk"],
-["You accidentally wave at a stranger. What now?","Pretend you were waving at someone else"],
-["Your computer asks for a vacation. What do you do?","Restart it"],
-["A mosquito becomes your personal enemy. What do you do?","Start a negotiation"],
-["You find a potato shaped like your face. What do you do?","Take a picture"],
-["Your socks start a rebellion. What do you do?","Wear slippers"],
-["You hear your stomach growling in a silent room. What do you do?","Pretend nothing happened"],
-["Your pet learns to use your phone. What is the biggest danger?","Online shopping"],
-["A robot asks you how to be human. What do you teach it?","How to procrastinate"],
-["Your bed refuses to let you leave. What do you do?","Stay for five more minutes"],
-["Your shadow starts dancing without you. What do you do?","Join it"],
-["You find a wallet full of Monopoly money. Are you rich?","Only in Monopoly"],
-["Your favourite food starts talking. What do you ask?","When can I eat you?"],
-["Your mirror says you look amazing. What do you do?","Agree with it"],
-["You see a cow using a smartphone. What is it doing?","Watching moo-vies"],
-["Your fridge light stays on when closed. What do you do?","Stop worrying about it"],
-["You accidentally wear two different shoes. What is your excuse?","Fashion"],
-["Your pet becomes famous online. What happens next?","You become its manager"],
-["A pigeon steals your sandwich. What do you do?","Respect its confidence"]
-
-];
-
-/* ------------------------------
-   CREATE 200 QUESTION BANK
---------------------------------*/
-
-const allQuestions = [];
-
-function addQuestions(data,category) {
-    data.forEach((item,index) => {
-        allQuestions.push({
-            id: category + "-" + index,
-            question: item[0],
-            answer: item[1],
-            category: category
-        });
-    });
-}
-
-addQuestions(questionData,"TRICK QUESTION");
-addQuestions(riddleData,"FUNNY RIDDLE");
-addQuestions(logicData,"MIND TRAP");
-addQuestions(funnyData,"FUNNY SITUATION");
-
-let usedQuestions = new Set();
-let roundQuestions = [];
-let currentQuestion = 0;
-let quizScore = 0;
-let currentStreak = 0;
-let bestStreak = 0;
-let quizTimer = null;
-let timeLeft = 15;
-let questionAnswered = false;
-
-/* ------------------------------
-   ANSWER OPTIONS
---------------------------------*/
-
-const funnyDistractors = [
-    "A confused potato",
-    "A flying sandwich",
-    "Your neighbour's cat",
-    "A very serious banana",
-    "The moon's Wi-Fi",
-    "A dancing penguin",
-    "A broken toaster",
-    "Three angry ducks",
-    "A professional spoon",
-    "An invisible elephant",
-    "A sleepy dinosaur",
-    "A magical refrigerator",
-    "Your left shoe",
-    "A tiny astronaut",
-    "A suspicious coconut",
-    "A singing pizza",
-    "A confused robot",
-    "A giant marshmallow",
-    "A secret potato society",
-    "A very emotional sandwich"
-];
-
-function shuffle(array) {
-    return array.sort(() => Math.random() - 0.5);
-}
-
-function createAnswers(correct) {
-    let choices = [correct];
-
-    while (choices.length < 4) {
-        let option = funnyDistractors[Math.floor(Math.random()*funnyDistractors.length)];
-
-        if (!choices.includes(option) && option !== correct) {
-            choices.push(option);
-        }
-    }
-
-    return shuffle(choices);
-}
-
-/* ------------------------------
-   START QUIZ
---------------------------------*/
-
-function startQuiz() {
-    stopQuizTimer();
-
-    if (allQuestions.length !== 200) {
-        alert("Question bank error. Please refresh the page.");
-        return;
-    }
-
-    let unused = allQuestions.filter(q => !usedQuestions.has(q.id));
-
-    if (unused.length < 10) {
-        usedQuestions.clear();
-        unused = [...allQuestions];
-    }
-
-    roundQuestions = shuffle(unused).slice(0,10);
-
-    roundQuestions.forEach(q => usedQuestions.add(q.id));
-
-    currentQuestion = 0;
-    quizScore = 0;
-    currentStreak = 0;
-    bestStreak = 0;
-
-    document.getElementById("quizStart").style.display = "none";
-    document.getElementById("quizResult").style.display = "none";
-    document.getElementById("quizPlaying").style.display = "block";
-
-    showQuizQuestion();
-}
-
-/* ------------------------------
-   DISPLAY QUESTION
---------------------------------*/
-
-function showQuizQuestion() {
-    stopQuizTimer();
-
-    questionAnswered = false;
-    timeLeft = 15;
-
-    const q = roundQuestions[currentQuestion];
-
-    document.getElementById("qNumber").textContent = currentQuestion+1;
-    document.getElementById("qScore").textContent = quizScore;
-    document.getElementById("qTimer").textContent = timeLeft;
-    document.getElementById("qCategory").textContent = q.category;
-    document.getElementById("qText").textContent = q.question;
-    document.getElementById("qFeedback").textContent = "";
-    document.getElementById("nextQuestion").style.display = "none";
-
-    document.getElementById("qProgress").style.width =
-        ((currentQuestion)/10*100) + "%";
-
-    const answers = createAnswers(q.answer);
-    const answerArea = document.getElementById("qAnswers");
-
-    answerArea.innerHTML = "";
-
-    answers.forEach(answer => {
-        const button = document.createElement("button");
-        button.className = "answer-btn";
-        button.textContent = answer;
-
-        button.addEventListener("click",() => {
-            checkQuizAnswer(answer,button);
-        });
-
-        answerArea.appendChild(button);
-    });
-
-    quizTimer = setInterval(() => {
-        timeLeft--;
-        document.getElementById("qTimer").textContent = timeLeft;
-
-        if (timeLeft <= 0) {
-            stopQuizTimer();
-            timeOutQuestion();
-        }
+        if(seconds<=0)endGame();
     },1000);
 }
 
-/* ------------------------------
-   CHECK ANSWER
---------------------------------*/
+function stopGame(){
+    running=false;
+    if(interval)clearInterval(interval);
+    interval=null;
+    clearTimeout(gameData.timeout);
+}
 
-function checkQuizAnswer(answer,button) {
-    if (questionAnswered) return;
+function addScore(points=1){
+    score+=points;
+    document.getElementById("score").textContent=score;
+}
 
-    questionAnswered = true;
-    stopQuizTimer();
+function randomItem(arr){
+    return arr[Math.floor(Math.random()*arr.length)];
+}
 
-    const q = roundQuestions[currentQuestion];
-    const buttons = document.querySelectorAll(".answer-btn");
+function showButton(text,action,cls="action"){
+    const b=document.createElement("button");
+    b.className=cls;
+    b.textContent=text;
+    b.addEventListener("click",()=>{if(running)action();});
+    arena.appendChild(b);
+    return b;
+}
 
-    buttons.forEach(b => {
-        b.disabled = true;
+function prepareGame(){
+    arena.innerHTML="";
+    if(!running)return;
 
-        if (b.textContent === q.answer) {
-            b.classList.add("correct");
+    switch(current){
+
+    case "speed":
+        spawnTarget();
+        break;
+
+    case "red":
+        spawnColour();
+        break;
+
+    case "reaction":
+        reactionGame();
+        break;
+
+    case "fingers":
+        showButton("TAP ME! 👆",()=>addScore(),"action");
+        message.textContent="Tap as quickly as possible!";
+        break;
+
+    case "memory":
+        memoryGame();
+        break;
+
+    case "number":
+        numberGame();
+        break;
+
+    case "emoji":
+        emojiGame();
+        break;
+
+    case "odd":
+        oddGame();
+        break;
+
+    case "ball":
+        ballGame();
+        break;
+
+    case "catch":
+        catchGame();
+        break;
+
+    case "stack":
+        stackGame();
+        break;
+
+    case "traffic":
+        trafficGame();
+        break;
+
+    case "whack":
+        whackGame();
+        break;
+
+    case "swipe":
+        swipeGame();
+        break;
+
+    case "gravity":
+        gravityGame();
+        break;
+
+    case "color":
+        colorGame();
+        break;
+
+    case "pattern":
+        patternGame();
+        break;
+
+    case "knife":
+        knifeGame();
+        break;
+
+    case "balance":
+        balanceGame();
+        break;
+
+    case "panic":
+        panicGame();
+        break;
+    }
+}
+
+/* =================================
+   1. SPEED RUSH
+================================= */
+
+function spawnTarget(){
+    arena.innerHTML="";
+    const b=showButton("🎯",()=>{
+        addScore();
+        spawnTarget();
+    },"target good");
+    b.style.width="85px";
+    b.style.height="85px";
+    message.textContent="Hit the target!";
+}
+
+/* =================================
+   2. DON'T TOUCH RED
+================================= */
+
+function spawnColour(){
+    arena.innerHTML="";
+    let count=4+Math.min(4,Math.floor(score/5));
+    for(let i=0;i<count;i++){
+        const red=Math.random()<0.35;
+        showButton(red?"🔴":"🟢",()=>{
+            if(red){
+                score=Math.max(0,score-2);
+                document.getElementById("score").textContent=score;
+                message.textContent="Wrong! Red is dangerous!";
+            }else{
+                addScore();
+                message.textContent="Nice!";
+            }
+            spawnColour();
+        },"target "+(red?"danger":"good"));
+    }
+}
+
+/* =================================
+   3. REACTION MASTER
+================================= */
+
+function reactionGame(){
+    arena.innerHTML="";
+    reactionReady=false;
+    const b=showButton("WAIT...",()=> {
+        if(!reactionReady){
+            score=Math.max(0,score-1);
+            document.getElementById("score").textContent=score;
+            message.textContent="Too early! Wait for green.";
+            reactionGame();
+        }else{
+            addScore();
+            message.textContent="Reaction: "+(Date.now()-reactionStart)+" ms";
+            reactionGame();
+        }
+    },"danger");
+    b.style.width="180px";
+    b.style.height="100px";
+    message.textContent="Don't tap yet!";
+    gameData.timeout=setTimeout(()=>{
+        if(!running)return;
+        reactionReady=true;
+        reactionStart=Date.now();
+        b.textContent="TAP NOW!";
+        b.className="good";
+    },1000+Math.random()*2500);
+}
+
+/* =================================
+   4. LIGHTNING FINGERS
+================================= */
+
+ /* Uses the shared tapping game in prepareGame */
+
+/* =================================
+   5. MEMORY MASTER
+================================= */
+
+const colours=["🔴","🟢","🔵","🟡"];
+
+function memoryGame(){
+    arena.innerHTML="";
+    if(!gameData.sequence){
+        gameData.sequence=[];
+        gameData.sequence.push(randomItem(colours));
+    }
+
+    message.textContent="Watch the sequence!";
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent=gameData.sequence.join(" ");
+    arena.appendChild(display);
+
+    gameData.timeout=setTimeout(()=>{
+        if(!running)return;
+        arena.innerHTML="";
+        message.textContent="Repeat the sequence!";
+        gameData.input=[];
+        gameData.sequence.forEach((v,i)=>{
+            showButton(v,()=>{
+                gameData.input.push(v);
+                if(gameData.input.length===gameData.sequence.length){
+                    if(gameData.input.every((x,j)=>x===gameData.sequence[j])){
+                        addScore();
+                        gameData.sequence.push(randomItem(colours));
+                        memoryGame();
+                    }else{
+                        message.textContent="Incorrect sequence!";
+                        endGame();
+                    }
+                }
+            });
+        });
+    },1200);
+}
+
+/* =================================
+   6. NUMBER NINJA
+================================= */
+
+function numberGame(){
+    arena.innerHTML="";
+    let number=String(Math.floor(1000+Math.random()*9000));
+    gameData.number=number;
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent=number;
+    arena.appendChild(display);
+    message.textContent="Remember this number!";
+    gameData.timeout=setTimeout(()=>{
+        if(!running)return;
+        arena.innerHTML="";
+        message.textContent="Which number did you see?";
+        shuffleArray([number,randomNumber(),randomNumber(),randomNumber()]).forEach(n=>{
+            showButton(n,()=>{
+                if(n===gameData.number){
+                    addScore();
+                    numberGame();
+                }else{
+                    message.textContent="Wrong number!";
+                    endGame();
+                }
+            });
+        });
+    },1600);
+}
+
+function randomNumber(){
+    return String(Math.floor(1000+Math.random()*9000));
+}
+
+function shuffleArray(a){
+    return a.sort(()=>Math.random()-0.5);
+}
+
+/* =================================
+   7. EMOJI MEMORY
+================================= */
+
+const emojis=["🐶","🐱","🐸","🦊","🐼","🐵","🐰","🦁"];
+
+function emojiGame(){
+    arena.innerHTML="";
+    if(!gameData.sequence){
+        gameData.sequence=[];
+        gameData.sequence.push(randomItem(emojis));
+    }
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent=gameData.sequence.join(" ");
+    arena.appendChild(display);
+    message.textContent="Remember the emojis!";
+    gameData.timeout=setTimeout(()=>{
+        if(!running)return;
+        arena.innerHTML="";
+        message.textContent="Select the last emoji!";
+        const correct=gameData.sequence[gameData.sequence.length-1];
+        shuffleArray([correct,randomItem(emojis),randomItem(emojis),randomItem(emojis)])
+        .forEach(e=>showButton(e,()=>{
+            if(e===correct){
+                addScore();
+                gameData.sequence.push(randomItem(emojis));
+                emojiGame();
+            }else{
+                endGame();
+            }
+        }));
+    },1400);
+}
+
+/* =================================
+   8. ODD ONE OUT
+================================= */
+
+function oddGame(){
+    arena.innerHTML="";
+    let base=randomItem(["🐶","🐱","🍎","🚗","⭐","🐸"]);
+    let odd=randomItem(emojis.filter(e=>e!==base));
+    let arr=Array(8).fill(base);
+    let index=Math.floor(Math.random()*8);
+    arr[index]=odd;
+    message.textContent="Find the different emoji!";
+    arr.forEach((e,i)=>{
+        showButton(e,()=>{
+            if(i===index){
+                addScore();
+                oddGame();
+            }else{
+                endGame();
+            }
+        });
+    });
+}
+
+/* =================================
+   9. KEEP IT UP
+================================= */
+
+function ballGame(){
+    arena.innerHTML="";
+    const b=showButton("🏀 TAP!",()=>{
+        addScore();
+        ballGame();
+    });
+    b.style.width="160px";
+    b.style.height="100px";
+    message.textContent="Tap the ball before it falls!";
+}
+
+/* =================================
+   10. CATCH MASTER
+================================= */
+
+function catchGame(){
+    arena.innerHTML="";
+    message.textContent="Choose the side where the fruit falls!";
+    let side=Math.random()<0.5?"LEFT":"RIGHT";
+    let fruit=randomItem(["🍎","🍊","🍌","🍇"]);
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent=fruit+" ⬇️";
+    arena.appendChild(display);
+    const row=document.createElement("div");
+    row.className="answer-grid";
+    arena.appendChild(row);
+
+    ["LEFT","RIGHT"].forEach(s=>{
+        const b=document.createElement("button");
+        b.textContent=s==="LEFT"?"⬅️ LEFT":"RIGHT ➡️";
+        b.className="action";
+        b.onclick=()=>{
+            if(s===side){
+                addScore();
+                catchGame();
+            }else{
+                endGame();
+            }
+        };
+        row.appendChild(b);
+    });
+}
+
+/* =================================
+   11. PERFECT STACK
+================================= */
+
+function stackGame(){
+    arena.innerHTML="";
+    let offset=Math.floor(Math.random()*100);
+    const bar=document.createElement("div");
+    bar.style.width="100%";
+    bar.style.height="25px";
+    bar.style.background="linear-gradient(90deg,#ffcf56 0 40%,#24a879 40% 60%,#ffcf56 60%)";
+    arena.appendChild(bar);
+    let b=showButton("DROP BLOCK",()=>{
+        let accuracy=Math.abs(offset-50);
+        if(accuracy<25){
+            addScore();
+            stackGame();
+        }else{
+            endGame();
         }
     });
-
-    if (answer === q.answer) {
-        currentStreak++;
-
-        if (currentStreak > bestStreak) {
-            bestStreak = currentStreak;
-        }
-
-        quizScore++;
-
-        let message = [
-            "Correct! You're dangerously smart! 🧠",
-            "Amazing! You got it! 🎉",
-            "Your brain is working overtime! 🔥",
-            "Wow! You actually knew that! 😂",
-            "Legendary thinking! 🏆"
-        ];
-
-        if (currentStreak >= 3) {
-            quizScore++;
-            message = ["🔥 STREAK BONUS! +1 EXTRA POINT!"];
-        }
-
-        document.getElementById("qFeedback").textContent =
-            message[Math.floor(Math.random()*message.length)];
-
-    } else {
-        currentStreak = 0;
-        button.classList.add("wrong");
-
-        const reactions = [
-            "Wrong! Your brain needs a coffee. ☕",
-            "Oops! The question fooled you! 😂",
-            "Nice try. Absolutely not! 🤣",
-            "Your answer has left the chat. 💀",
-            "That was confidently incorrect! 😭"
-        ];
-
-        document.getElementById("qFeedback").textContent =
-            reactions[Math.floor(Math.random()*reactions.length)] +
-            " Correct answer: " + q.answer;
-    }
-
-    document.getElementById("qScore").textContent = quizScore;
-    document.getElementById("nextQuestion").style.display = "block";
-
-    if (currentQuestion === 9) {
-        document.getElementById("nextQuestion").textContent = "SEE MY RESULT 🏆";
-    } else {
-        document.getElementById("nextQuestion").textContent = "NEXT QUESTION ➜";
-    }
+    message.textContent="Try to land in the green zone!";
 }
 
-function timeOutQuestion() {
-    if (questionAnswered) return;
+/* =================================
+   12. TRAFFIC DODGE
+================================= */
 
-    questionAnswered = true;
-    currentStreak = 0;
+function trafficGame(){
+    arena.innerHTML="";
+    let cars=["🚗","🚙","🚕"];
+    let dangerLane=Math.floor(Math.random()*3);
+    const row=document.createElement("div");
+    row.className="answer-grid";
+    arena.appendChild(row);
+    ["⬅️","⬆️","➡️"].forEach((v,i)=>{
+        const b=document.createElement("button");
+        b.textContent=v+" "+cars[i];
+        b.className="action";
+        b.onclick=()=>{
+            if(i!==dangerLane){
+                addScore();
+                trafficGame();
+            }else{
+                endGame();
+            }
+        };
+        row.appendChild(b);
+    });
+    message.textContent="Choose a safe lane!";
+}
 
-    const q = roundQuestions[currentQuestion];
-    const buttons = document.querySelectorAll(".answer-btn");
+/* =================================
+   13. WHACK ATTACK
+================================= */
 
-    buttons.forEach(b => {
-        b.disabled = true;
+function whackGame(){
+    arena.innerHTML="";
+    let target=Math.floor(Math.random()*6);
+    for(let i=0;i<6;i++){
+        showButton(i===target?"🐹":"🕳️",()=>{
+            if(i===target){
+                addScore();
+                whackGame();
+            }else{
+                score=Math.max(0,score-1);
+                document.getElementById("score").textContent=score;
+                whackGame();
+            }
+        });
+    }
+    message.textContent="Hit the hamster!";
+}
 
-        if (b.textContent === q.answer) {
-            b.classList.add("correct");
+/* =================================
+   14. SWIPE NINJA
+================================= */
+
+function swipeGame(){
+    arena.innerHTML="";
+    const isBomb=Math.random()<0.25;
+    const b=showButton(isBomb?"💣":"🍉",()=>{
+        if(isBomb){
+            endGame();
+        }else{
+            addScore();
+            swipeGame();
+        }
+    },"target "+(isBomb?"danger":"good"));
+    message.textContent="Tap the fruit. Avoid the bomb!";
+}
+
+/* =================================
+   15. GRAVITY FLIP
+================================= */
+
+function gravityGame(){
+    arena.innerHTML="";
+    const obstacle=Math.floor(Math.random()*2);
+    const b=showButton("FLIP GRAVITY 🌍",()=>{
+        if(Math.random()<0.65){
+            addScore();
+            gravityGame();
+        }else{
+            endGame();
         }
     });
+    message.textContent="Flip to dodge the next obstacle!";
+}
 
-    document.getElementById("qFeedback").textContent =
-        "TIME'S UP! ⏰ Correct answer: " + q.answer;
+/* =================================
+   16. COLOR CONFUSION
+================================= */
 
-    document.getElementById("nextQuestion").style.display = "block";
+const colorOptions=[
+{n:"RED",v:"#ef5264"},
+{n:"BLUE",v:"#3989f5"},
+{n:"GREEN",v:"#25bb82"},
+{n:"YELLOW",v:"#ffcf56"}
+];
 
-    if (currentQuestion === 9) {
-        document.getElementById("nextQuestion").textContent = "SEE MY RESULT 🏆";
+function colorGame(){
+    arena.innerHTML="";
+    const actual=randomItem(colorOptions);
+    const word=randomItem(colorOptions);
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent=word.n;
+    display.style.color=actual.v;
+    arena.appendChild(display);
+    message.textContent="Choose the INK colour!";
+    colorOptions.forEach(c=>{
+        showButton(c.n,()=>{
+            if(c.n===actual.n){
+                addScore();
+                colorGame();
+            }else{
+                endGame();
+            }
+        });
+    });
+}
+
+/* =================================
+   17. PATTERN BREAKER
+================================= */
+
+function patternGame(){
+    arena.innerHTML="";
+    const start=Math.floor(Math.random()*5)+1;
+    const gap=Math.floor(Math.random()*5)+2;
+    const arr=[0,1,2].map(i=>start+i*gap);
+    const answer=start+3*gap;
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent=arr.join(" , ")+" , ?";
+    arena.appendChild(display);
+    message.textContent="What comes next?";
+    shuffleArray([answer,answer+1,answer+3,answer-2]).forEach(n=>{
+        showButton(n,()=>{
+            if(n===answer){
+                addScore();
+                patternGame();
+            }else{
+                endGame();
+            }
+        });
+    });
+}
+
+/* =================================
+   18. KNIFE HIT CHALLENGE
+================================= */
+
+function knifeGame(){
+    arena.innerHTML="";
+    let target=Math.floor(Math.random()*5);
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent="🎯";
+    arena.appendChild(display);
+    message.textContent="Choose a safe spot!";
+    for(let i=0;i<5;i++){
+        showButton("🔪",()=>{
+            if(i===target){
+                addScore();
+                knifeGame();
+            }else{
+                endGame();
+            }
+        });
     }
 }
 
-function stopQuizTimer() {
-    if (quizTimer) clearInterval(quizTimer);
-    quizTimer = null;
-}
+/* =================================
+   19. DON'T DROP IT
+================================= */
 
-/* ------------------------------
-   NEXT QUESTION
---------------------------------*/
-
-function nextQuizQuestion() {
-    if (!questionAnswered) return;
-
-    currentQuestion++;
-
-    if (currentQuestion >= 10) {
-        showQuizResult();
-    } else {
-        showQuizQuestion();
+function balanceGame(){
+    arena.innerHTML="";
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent="🥚";
+    arena.appendChild(display);
+    showButton("⬅️ LEFT",()=>{
+        balance=Math.max(-3,balance-1);
+        checkBalance();
+    });
+    showButton("RIGHT ➡️",()=>{
+        balance=Math.min(3,balance+1);
+        checkBalance();
+    });
+    message.textContent="Keep the balance in the middle!";
+    if(!gameData.balanceTimer){
+        gameData.balanceTimer=setInterval(()=>{
+            if(!running)return;
+            balance+=Math.random()<0.5?1:-1;
+            checkBalance();
+        },1500);
     }
 }
 
-/* ------------------------------
-   RESULTS
---------------------------------*/
+function checkBalance(){
+    if(Math.abs(balance)>=3){
+        clearInterval(gameData.balanceTimer);
+        endGame();
+    }else{
+        addScore();
+        message.textContent="Balance: "+balance;
+    }
+}
 
-function showQuizResult() {
-    stopQuizTimer();
+/* =================================
+   20. EMOJI PANIC
+================================= */
 
-    document.getElementById("quizPlaying").style.display = "none";
-    document.getElementById("quizResult").style.display = "block";
+function panicGame(){
+    arena.innerHTML="";
+    const choices=[
+        {e:"🐶",a:"BARK"},
+        {e:"🐱",a:"MEOW"},
+        {e:"🐸",a:"JUMP"},
+        {e:"🐍",a:"SLITHER"}
+    ];
+    const item=randomItem(choices);
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent=item.e;
+    arena.appendChild(display);
+    message.textContent="What should it do?";
+    shuffleArray(["BARK","MEOW","JUMP","SLITHER"]).forEach(a=>{
+        showButton(a,()=>{
+            if(a===item.a){
+                addScore();
+                panicGame();
+            }else{
+                endGame();
+            }
+        });
+    });
+}
 
-    document.getElementById("finalQuizScore").textContent = quizScore;
-    document.getElementById("streakResult").textContent =
-        "🔥 Best streak: " + bestStreak;
+/* =================================
+   GAME END
+================================= */
 
-    let title,emoji,message;
+function endGame(){
+    if(!running)return;
 
-    if (quizScore >= 13) {
-        title = "ABSOLUTE GENIUS!";
-        emoji = "🧠";
-        message = "Are you secretly an alien? Incredible performance!";
-    } else if (quizScore >= 10) {
-        title = "BRAIN MASTER!";
-        emoji = "🏆";
-        message = "You defeated those tricky questions!";
-    } else if (quizScore >= 7) {
-        title = "LUCKY GUESS MACHINE!";
-        emoji = "🍀";
-        message = "You have some serious quiz skills!";
-    } else if (quizScore >= 4) {
-        title = "PROFESSIONAL OVERTHINKER!";
-        emoji = "🤔";
-        message = "You think too much. Sometimes the answer is simple!";
-    } else {
-        title = "CERTIFIED POTATO!";
-        emoji = "🥔";
-        message = "Don't worry. Even potatoes have their moments!";
+    stopGame();
+
+    const oldBest=Number(localStorage.getItem("playpop_"+current)||0);
+    if(score>oldBest){
+        localStorage.setItem("playpop_"+current,score);
+        best=score;
     }
 
-    document.getElementById("resultTitle").textContent = title;
-    document.getElementById("resultEmoji").textContent = emoji;
-    document.getElementById("resultMessage").textContent = message;
+    document.getElementById("resultScore").textContent="Score: "+score;
+    document.getElementById("resultBest").textContent="Personal best: "+best;
+    document.getElementById("best").textContent=best;
+    document.getElementById("resultTitle").textContent=
+        score>=20?"AMAZING! 🏆":"GOOD TRY!";
+
+    document.getElementById("result").classList.remove("hidden");
+    document.getElementById("startButton").classList.remove("hidden");
+    document.getElementById("startButton").textContent="PLAY AGAIN";
+    arena.innerHTML="Game finished!";
+    message.textContent="Can you beat your score?";
 }
 
-function shareQuizScore() {
-    shareText("I scored "+quizScore+" in PlayPop Fake Quiz! Can you beat me? 🎮");
-}
+/* =================================
+   SHARE SCORE
+================================= */
 
-/* ------------------------------
-   SHARE
---------------------------------*/
+function shareScore(){
+    const title=games.find(g=>g[0]===current)[2];
+    const text="I scored "+score+" in "+title+" on PlayPop! Can you beat me?";
 
-function shareText(message) {
-    if (navigator.share) {
+    if(navigator.share){
         navigator.share({
             title:"PlayPop",
-            text:message,
-            url:window.location.href
-        }).catch(() => {});
-    } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(message + " " + window.location.href)
-        .then(() => alert("Score copied! Share it with your friends."));
-    } else {
-        alert(message);
+            text:text,
+            url:location.href
+        }).catch(()=>{});
+    }else{
+        alert(text);
     }
 }
+
+/* =================================
+   SMALL CLEANUP
+================================= */
+
+window.addEventListener("pagehide",stopGame);
 
 </script>
 
