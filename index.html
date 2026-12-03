@@ -1,3 +1,4 @@
+?variant="standard" id="82641" title="Complete PlayPop index.html code"}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -140,7 +141,9 @@ button {
 }
 
 #arena {
-    min-height:230px;
+    min-height:380px;
+    height:55vh;
+    max-height:520px;
     background:#17172f;
     border-radius:17px;
     margin:15px 0;
@@ -152,6 +155,7 @@ button {
     gap:12px;
     overflow:hidden;
     position:relative;
+    touch-action:none;
 }
 
 #arena button {
@@ -217,6 +221,50 @@ button {
     margin:12px;
 }
 
+/* SPEED RUSH FLY */
+
+.fly-target {
+    position:absolute;
+    width:65px;
+    height:65px;
+    min-width:65px!important;
+    min-height:65px!important;
+    padding:0;
+    border-radius:50%;
+    background:#ffcf56;
+    font-size:36px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 0 18px #ffcf5680;
+    transition:left 0.18s ease-out, top 0.18s ease-out;
+    z-index:5;
+    touch-action:none;
+}
+
+.fly-target:active {
+    transform:scale(0.8);
+}
+
+.swat-effect {
+    position:absolute;
+    font-size:35px;
+    pointer-events:none;
+    z-index:10;
+    animation:swat 0.35s forwards;
+}
+
+@keyframes swat {
+    0% {
+        transform:scale(0.5) rotate(0deg);
+        opacity:1;
+    }
+    100% {
+        transform:scale(1.8) rotate(35deg);
+        opacity:0;
+    }
+}
+
 footer {
     padding:20px;
     color:#777794;
@@ -243,7 +291,6 @@ footer {
 <section id="home">
     <h1>Welcome to PlayPop!</h1>
     <p class="subtitle">20 mini-games. Endless challenges. How good are you?</p>
-
     <div class="game-grid" id="gameGrid"></div>
 </section>
 
@@ -280,12 +327,10 @@ footer {
 
 <script>
 
-/* =================================
-   GAME DATA
-================================= */
+/* GAME DATA */
 
 const games = [
-["speed","⚡","Speed Rush","Tap as many targets as possible."],
+["speed","⚡","Speed Rush","Swat as many flying flies as possible."],
 ["red","🔴","Don't Touch Red","Tap green. Avoid red."],
 ["reaction","🚦","Reaction Master","Wait for green and react."],
 ["fingers","👆","Lightning Fingers","Tap as fast as you can."],
@@ -300,7 +345,7 @@ const games = [
 ["whack","🔨","Whack Attack","Hit the appearing character."],
 ["swipe","🥷","Swipe Ninja","Hit targets. Avoid bombs."],
 ["gravity","🌍","Gravity Flip","Flip gravity to dodge."],
-["color","🌈","Color Confusion","Choose the correct colour."],
+["color","🌈","Color Confusion","Follow the colour instruction."],
 ["pattern","🧩","Pattern Breaker","Complete the sequence."],
 ["knife","🎯","Knife Hit Challenge","Hit the rotating target."],
 ["balance","🥚","Don't Drop It","Keep your balance."],
@@ -308,17 +353,17 @@ const games = [
 ];
 
 const descriptions = {
-speed:"Tap every target before it disappears.",
+speed:"Swat the flying fly before it escapes!",
 red:"Tap green circles and avoid red circles.",
 reaction:"Wait for green. Tap as quickly as possible.",
-fingers:"Tap the button as many times as you can.",
+fingers:"Tap the button as many times as you can!",
 memory:"Watch the sequence and repeat it.",
 number:"Remember the number shown on screen.",
 emoji:"Remember the order of the emojis.",
 odd:"Find the emoji that is different.",
 ball:"Tap to keep your ball bouncing.",
-catch:"Move your basket to catch falling fruit.",
-stack:"Stop the moving block at the right moment.",
+catch:"Choose the side where the fruit falls.",
+stack:"Stop the block at the right moment.",
 traffic:"Choose a lane and avoid cars.",
 whack:"Hit the characters as they appear.",
 swipe:"Tap targets and avoid bombs.",
@@ -345,9 +390,7 @@ games.forEach(g=>{
     gameGrid.appendChild(card);
 });
 
-/* =================================
-   GAME ENGINE
-================================= */
+/* GAME ENGINE */
 
 let current="";
 let score=0;
@@ -374,23 +417,29 @@ const arena=document.getElementById("arena");
 const message=document.getElementById("message");
 
 function openGame(id){
+    stopGame();
     current=id;
+
     document.getElementById("home").style.display="none";
     document.getElementById("gameScreen").style.display="block";
+
     document.getElementById("gameTitle").textContent=games.find(g=>g[0]===id)[2];
     document.getElementById("gameDescription").textContent=descriptions[id];
+
     best=Number(localStorage.getItem("playpop_"+id)||0);
+
     document.getElementById("best").textContent=best;
     document.getElementById("score").textContent=0;
     document.getElementById("result").classList.add("hidden");
     document.getElementById("startButton").classList.remove("hidden");
-    document.getElementById("startButton").textContent="START GAME";
+
     arena.innerHTML="Ready for a challenge?";
     message.textContent="Press Start when you're ready.";
 }
 
 function goHome(){
     stopGame();
+
     document.getElementById("gameScreen").style.display="none";
     document.getElementById("home").style.display="block";
 }
@@ -423,6 +472,7 @@ function startGame(){
 
     interval=setInterval(()=>{
         if(!running)return;
+
         seconds--;
         document.getElementById("time").textContent=seconds;
 
@@ -432,9 +482,17 @@ function startGame(){
 
 function stopGame(){
     running=false;
+
     if(interval)clearInterval(interval);
     interval=null;
-    clearTimeout(gameData.timeout);
+
+    if(gameData.timeout)clearTimeout(gameData.timeout);
+    if(gameData.flyMovement)clearInterval(gameData.flyMovement);
+    if(gameData.balanceTimer)clearInterval(gameData.balanceTimer);
+
+    gameData.timeout=null;
+    gameData.flyMovement=null;
+    gameData.balanceTimer=null;
 }
 
 function addScore(points=1){
@@ -450,124 +508,129 @@ function showButton(text,action,cls="action"){
     const b=document.createElement("button");
     b.className=cls;
     b.textContent=text;
-    b.addEventListener("click",()=>{if(running)action();});
+
+    b.addEventListener("click",()=>{
+        if(running)action();
+    });
+
     arena.appendChild(b);
     return b;
 }
 
 function prepareGame(){
     arena.innerHTML="";
+
     if(!running)return;
 
     switch(current){
-
-    case "speed":
-        spawnTarget();
-        break;
-
-    case "red":
-        spawnColour();
-        break;
-
-    case "reaction":
-        reactionGame();
-        break;
-
-    case "fingers":
-        showButton("TAP ME! 👆",()=>addScore(),"action");
-        message.textContent="Tap as quickly as possible!";
-        break;
-
-    case "memory":
-        memoryGame();
-        break;
-
-    case "number":
-        numberGame();
-        break;
-
-    case "emoji":
-        emojiGame();
-        break;
-
-    case "odd":
-        oddGame();
-        break;
-
-    case "ball":
-        ballGame();
-        break;
-
-    case "catch":
-        catchGame();
-        break;
-
-    case "stack":
-        stackGame();
-        break;
-
-    case "traffic":
-        trafficGame();
-        break;
-
-    case "whack":
-        whackGame();
-        break;
-
-    case "swipe":
-        swipeGame();
-        break;
-
-    case "gravity":
-        gravityGame();
-        break;
-
-    case "color":
-        colorGame();
-        break;
-
-    case "pattern":
-        patternGame();
-        break;
-
-    case "knife":
-        knifeGame();
-        break;
-
-    case "balance":
-        balanceGame();
-        break;
-
-    case "panic":
-        panicGame();
-        break;
+        case "speed": spawnTarget(); break;
+        case "red": spawnColour(); break;
+        case "reaction": reactionGame(); break;
+        case "fingers":
+            showButton("TAP ME! 👆",()=>addScore(),"action");
+            message.textContent="Tap as quickly as possible!";
+            break;
+        case "memory": memoryGame(); break;
+        case "number": numberGame(); break;
+        case "emoji": emojiGame(); break;
+        case "odd": oddGame(); break;
+        case "ball": ballGame(); break;
+        case "catch": catchGame(); break;
+        case "stack": stackGame(); break;
+        case "traffic": trafficGame(); break;
+        case "whack": whackGame(); break;
+        case "swipe": swipeGame(); break;
+        case "gravity": gravityGame(); break;
+        case "color": colorGame(); break;
+        case "pattern": patternGame(); break;
+        case "knife": knifeGame(); break;
+        case "balance": balanceGame(); break;
+        case "panic": panicGame(); break;
     }
 }
 
-/* =================================
-   1. SPEED RUSH
-================================= */
+/* 1. SPEED RUSH - FLY SWATTING */
 
 function spawnTarget(){
+
+    if(!running)return;
+
     arena.innerHTML="";
-    const b=showButton("🎯",()=>{
+
+    const fly=document.createElement("button");
+    fly.className="fly-target";
+    fly.textContent="🪰";
+    fly.setAttribute("aria-label","Swat the flying fly");
+
+    arena.appendChild(fly);
+
+    function moveFly(){
+
+        if(!running || !fly.isConnected)return;
+
+        const maxX=arena.clientWidth-fly.offsetWidth;
+        const maxY=arena.clientHeight-fly.offsetHeight;
+
+        const newX=Math.random()*Math.max(0,maxX);
+        const newY=Math.random()*Math.max(0,maxY);
+
+        fly.style.left=newX+"px";
+        fly.style.top=newY+"px";
+    }
+
+    moveFly();
+
+    const speed=Math.max(180,650-score*12);
+
+    gameData.flyMovement=setInterval(moveFly,speed);
+
+    fly.addEventListener("click",function(){
+
+        if(!running || !fly.isConnected)return;
+
+        clearInterval(gameData.flyMovement);
+        gameData.flyMovement=null;
+
+        const effect=document.createElement("div");
+
+        effect.className="swat-effect";
+        effect.textContent="💥";
+        effect.style.left=fly.offsetLeft+"px";
+        effect.style.top=fly.offsetTop+"px";
+
+        arena.appendChild(effect);
+
         addScore();
-        spawnTarget();
-    },"target good");
-    b.style.width="85px";
-    b.style.height="85px";
-    message.textContent="Hit the target!";
+
+        if(navigator.vibrate){
+            navigator.vibrate(30);
+        }
+
+        fly.remove();
+
+        setTimeout(()=>{
+            effect.remove();
+
+            if(running){
+                spawnTarget();
+            }
+        },120);
+
+    });
+
+    message.textContent="🪰 Swat the flying fly! It gets faster as you score!";
 }
 
-/* =================================
-   2. DON'T TOUCH RED
-================================= */
+/* 2. DON'T TOUCH RED */
 
 function spawnColour(){
     arena.innerHTML="";
+
     let count=4+Math.min(4,Math.floor(score/5));
+
     for(let i=0;i<count;i++){
         const red=Math.random()<0.35;
+
         showButton(red?"🔴":"🟢",()=>{
             if(red){
                 score=Math.max(0,score-2);
@@ -577,23 +640,23 @@ function spawnColour(){
                 addScore();
                 message.textContent="Nice!";
             }
+
             spawnColour();
         },"target "+(red?"danger":"good"));
     }
 }
 
-/* =================================
-   3. REACTION MASTER
-================================= */
+/* 3. REACTION MASTER */
 
 function reactionGame(){
     arena.innerHTML="";
     reactionReady=false;
-    const b=showButton("WAIT...",()=> {
+
+    const b=showButton("WAIT...",()=>{
         if(!reactionReady){
             score=Math.max(0,score-1);
             document.getElementById("score").textContent=score;
-            message.textContent="Too early! Wait for green.";
+            message.textContent="Too early! Wait for green!";
             reactionGame();
         }else{
             addScore();
@@ -601,51 +664,58 @@ function reactionGame(){
             reactionGame();
         }
     },"danger");
+
     b.style.width="180px";
     b.style.height="100px";
+
     message.textContent="Don't tap yet!";
+
     gameData.timeout=setTimeout(()=>{
         if(!running)return;
+
         reactionReady=true;
         reactionStart=Date.now();
         b.textContent="TAP NOW!";
         b.className="good";
+
     },1000+Math.random()*2500);
 }
 
-/* =================================
-   4. LIGHTNING FINGERS
-================================= */
+/* 4. LIGHTNING FINGERS */
 
  /* Uses the shared tapping game in prepareGame */
 
-/* =================================
-   5. MEMORY MASTER
-================================= */
+/* 5. MEMORY MASTER */
 
 const colours=["🔴","🟢","🔵","🟡"];
 
 function memoryGame(){
     arena.innerHTML="";
+
     if(!gameData.sequence){
         gameData.sequence=[];
         gameData.sequence.push(randomItem(colours));
     }
 
     message.textContent="Watch the sequence!";
+
     const display=document.createElement("div");
     display.className="big";
     display.textContent=gameData.sequence.join(" ");
+
     arena.appendChild(display);
 
     gameData.timeout=setTimeout(()=>{
         if(!running)return;
+
         arena.innerHTML="";
         message.textContent="Repeat the sequence!";
         gameData.input=[];
-        gameData.sequence.forEach((v,i)=>{
+
+        gameData.sequence.forEach((v)=>{
             showButton(v,()=>{
                 gameData.input.push(v);
+
                 if(gameData.input.length===gameData.sequence.length){
                     if(gameData.input.every((x,j)=>x===gameData.sequence[j])){
                         addScore();
@@ -658,27 +728,33 @@ function memoryGame(){
                 }
             });
         });
+
     },1200);
 }
 
-/* =================================
-   6. NUMBER NINJA
-================================= */
+/* 6. NUMBER NINJA */
 
 function numberGame(){
     arena.innerHTML="";
+
     let number=String(Math.floor(1000+Math.random()*9000));
     gameData.number=number;
+
     const display=document.createElement("div");
     display.className="big";
     display.textContent=number;
+
     arena.appendChild(display);
     message.textContent="Remember this number!";
+
     gameData.timeout=setTimeout(()=>{
         if(!running)return;
+
         arena.innerHTML="";
         message.textContent="Which number did you see?";
-        shuffleArray([number,randomNumber(),randomNumber(),randomNumber()]).forEach(n=>{
+
+        shuffleArray([number,randomNumber(),randomNumber(),randomNumber()])
+        .forEach(n=>{
             showButton(n,()=>{
                 if(n===gameData.number){
                     addScore();
@@ -689,6 +765,7 @@ function numberGame(){
                 }
             });
         });
+
     },1600);
 }
 
@@ -700,53 +777,68 @@ function shuffleArray(a){
     return a.sort(()=>Math.random()-0.5);
 }
 
-/* =================================
-   7. EMOJI MEMORY
-================================= */
+/* 7. EMOJI MEMORY */
 
 const emojis=["🐶","🐱","🐸","🦊","🐼","🐵","🐰","🦁"];
 
 function emojiGame(){
     arena.innerHTML="";
+
     if(!gameData.sequence){
         gameData.sequence=[];
         gameData.sequence.push(randomItem(emojis));
     }
+
     const display=document.createElement("div");
     display.className="big";
     display.textContent=gameData.sequence.join(" ");
+
     arena.appendChild(display);
     message.textContent="Remember the emojis!";
+
     gameData.timeout=setTimeout(()=>{
         if(!running)return;
+
         arena.innerHTML="";
         message.textContent="Select the last emoji!";
+
         const correct=gameData.sequence[gameData.sequence.length-1];
-        shuffleArray([correct,randomItem(emojis),randomItem(emojis),randomItem(emojis)])
-        .forEach(e=>showButton(e,()=>{
-            if(e===correct){
-                addScore();
-                gameData.sequence.push(randomItem(emojis));
-                emojiGame();
-            }else{
-                endGame();
-            }
-        }));
+
+        shuffleArray([
+            correct,
+            randomItem(emojis),
+            randomItem(emojis),
+            randomItem(emojis)
+        ]).forEach(e=>{
+            showButton(e,()=>{
+                if(e===correct){
+                    addScore();
+                    gameData.sequence.push(randomItem(emojis));
+                    emojiGame();
+                }else{
+                    endGame();
+                }
+            });
+        });
+
     },1400);
 }
 
-/* =================================
-   8. ODD ONE OUT
-================================= */
+/* 8. ODD ONE OUT */
 
 function oddGame(){
     arena.innerHTML="";
+
     let base=randomItem(["🐶","🐱","🍎","🚗","⭐","🐸"]);
     let odd=randomItem(emojis.filter(e=>e!==base));
+
     let arr=Array(8).fill(base);
     let index=Math.floor(Math.random()*8);
+
     arr[index]=odd;
+
     message.textContent="Find the different emoji!";
+
     arr.forEach((e,i)=>{
         showButton(e,()=>{
             if(i===index){
@@ -759,43 +851,51 @@ function oddGame(){
     });
 }
 
-/* =================================
-   9. KEEP IT UP
-================================= */
+/* 9. KEEP IT UP */
 
 function ballGame(){
     arena.innerHTML="";
+
     const b=showButton("🏀 TAP!",()=>{
         addScore();
         ballGame();
     });
+
     b.style.width="160px";
     b.style.height="100px";
+
     message.textContent="Tap the ball before it falls!";
 }
 
-/* =================================
-   10. CATCH MASTER
-================================= */
+/* 10. CATCH MASTER */
 
 function catchGame(){
     arena.innerHTML="";
+
     message.textContent="Choose the side where the fruit falls!";
+
     let side=Math.random()<0.5?"LEFT":"RIGHT";
     let fruit=randomItem(["🍎","🍊","🍌","🍇"]);
+
     const display=document.createElement("div");
     display.className="big";
     display.textContent=fruit+" ⬇️";
+
     arena.appendChild(display);
+
     const row=document.createElement("div");
     row.className="answer-grid";
     arena.appendChild(row);
 
     ["LEFT","RIGHT"].forEach(s=>{
         const b=document.createElement("button");
+
         b.textContent=s==="LEFT"?"⬅️ LEFT":"RIGHT ➡️";
         b.className="action";
+
         b.onclick=()=>{
+            if(!running)return;
+
             if(s===side){
                 addScore();
                 catchGame();
@@ -803,24 +903,28 @@ function catchGame(){
                 endGame();
             }
         };
+
         row.appendChild(b);
     });
 }
 
-/* =================================
-   11. PERFECT STACK
-================================= */
+/* 11. PERFECT STACK */
 
 function stackGame(){
     arena.innerHTML="";
+
     let offset=Math.floor(Math.random()*100);
+
     const bar=document.createElement("div");
     bar.style.width="100%";
     bar.style.height="25px";
     bar.style.background="linear-gradient(90deg,#ffcf56 0 40%,#24a879 40% 60%,#ffcf56 60%)";
+
     arena.appendChild(bar);
-    let b=showButton("DROP BLOCK",()=>{
+
+    showButton("DROP BLOCK",()=>{
         let accuracy=Math.abs(offset-50);
+
         if(accuracy<25){
             addScore();
             stackGame();
@@ -828,25 +932,31 @@ function stackGame(){
             endGame();
         }
     });
+
     message.textContent="Try to land in the green zone!";
 }
 
-/* =================================
-   12. TRAFFIC DODGE
-================================= */
+/* 12. TRAFFIC DODGE */
 
 function trafficGame(){
     arena.innerHTML="";
+
     let cars=["🚗","🚙","🚕"];
     let dangerLane=Math.floor(Math.random()*3);
+
     const row=document.createElement("div");
     row.className="answer-grid";
     arena.appendChild(row);
+
     ["⬅️","⬆️","➡️"].forEach((v,i)=>{
         const b=document.createElement("button");
+
         b.textContent=v+" "+cars[i];
         b.className="action";
+
         b.onclick=()=>{
+            if(!running)return;
+
             if(i!==dangerLane){
                 addScore();
                 trafficGame();
@@ -854,18 +964,20 @@ function trafficGame(){
                 endGame();
             }
         };
+
         row.appendChild(b);
     });
+
     message.textContent="Choose a safe lane!";
 }
 
-/* =================================
-   13. WHACK ATTACK
-================================= */
+/* 13. WHACK ATTACK */
 
 function whackGame(){
     arena.innerHTML="";
+
     let target=Math.floor(Math.random()*6);
+
     for(let i=0;i<6;i++){
         showButton(i===target?"🐹":"🕳️",()=>{
             if(i===target){
@@ -878,17 +990,18 @@ function whackGame(){
             }
         });
     }
+
     message.textContent="Hit the hamster!";
 }
 
-/* =================================
-   14. SWIPE NINJA
-================================= */
+/* 14. SWIPE NINJA */
 
 function swipeGame(){
     arena.innerHTML="";
+
     const isBomb=Math.random()<0.25;
-    const b=showButton(isBomb?"💣":"🍉",()=>{
+
+    showButton(isBomb?"💣":"🍉",()=>{
         if(isBomb){
             endGame();
         }else{
@@ -896,17 +1009,16 @@ function swipeGame(){
             swipeGame();
         }
     },"target "+(isBomb?"danger":"good"));
+
     message.textContent="Tap the fruit. Avoid the bomb!";
 }
 
-/* =================================
-   15. GRAVITY FLIP
-================================= */
+/* 15. GRAVITY FLIP */
 
 function gravityGame(){
     arena.innerHTML="";
-    const obstacle=Math.floor(Math.random()*2);
-    const b=showButton("FLIP GRAVITY 🌍",()=>{
+
+    showButton("FLIP GRAVITY 🌍",()=>{
         if(Math.random()<0.65){
             addScore();
             gravityGame();
@@ -914,12 +1026,11 @@ function gravityGame(){
             endGame();
         }
     });
+
     message.textContent="Flip to dodge the next obstacle!";
 }
 
-/* =================================
-   16. COLOR CONFUSION
-================================= */
+/* 16. COLOR CONFUSION */
 
 const colorOptions=[
 {n:"RED",v:"#ef5264"},
@@ -930,14 +1041,19 @@ const colorOptions=[
 
 function colorGame(){
     arena.innerHTML="";
+
     const actual=randomItem(colorOptions);
     const word=randomItem(colorOptions);
+
     const display=document.createElement("div");
     display.className="big";
     display.textContent=word.n;
     display.style.color=actual.v;
+
     arena.appendChild(display);
+
     message.textContent="Choose the INK colour!";
+
     colorOptions.forEach(c=>{
         showButton(c.n,()=>{
             if(c.n===actual.n){
@@ -950,21 +1066,25 @@ function colorGame(){
     });
 }
 
-/* =================================
-   17. PATTERN BREAKER
-================================= */
+/* 17. PATTERN BREAKER */
 
 function patternGame(){
     arena.innerHTML="";
+
     const start=Math.floor(Math.random()*5)+1;
     const gap=Math.floor(Math.random()*5)+2;
+
     const arr=[0,1,2].map(i=>start+i*gap);
     const answer=start+3*gap;
+
     const display=document.createElement("div");
     display.className="big";
     display.textContent=arr.join(" , ")+" , ?";
+
     arena.appendChild(display);
+
     message.textContent="What comes next?";
+
     shuffleArray([answer,answer+1,answer+3,answer-2]).forEach(n=>{
         showButton(n,()=>{
             if(n===answer){
@@ -977,18 +1097,21 @@ function patternGame(){
     });
 }
 
-/* =================================
-   18. KNIFE HIT CHALLENGE
-================================= */
+/* 18. KNIFE HIT CHALLENGE */
 
 function knifeGame(){
     arena.innerHTML="";
+
     let target=Math.floor(Math.random()*5);
+
     const display=document.createElement("div");
     display.className="big";
     display.textContent="🎯";
+
     arena.appendChild(display);
+
     message.textContent="Choose a safe spot!";
+
     for(let i=0;i<5;i++){
         showButton("🔪",()=>{
             if(i===target){
@@ -1001,37 +1124,47 @@ function knifeGame(){
     }
 }
 
-/* =================================
-   19. DON'T DROP IT
-================================= */
+/* 19. DON'T DROP IT */
 
 function balanceGame(){
     arena.innerHTML="";
+
     const display=document.createElement("div");
     display.className="big";
     display.textContent="🥚";
+
     arena.appendChild(display);
+
     showButton("⬅️ LEFT",()=>{
         balance=Math.max(-3,balance-1);
         checkBalance();
     });
+
     showButton("RIGHT ➡️",()=>{
         balance=Math.min(3,balance+1);
         checkBalance();
     });
+
     message.textContent="Keep the balance in the middle!";
+
     if(!gameData.balanceTimer){
         gameData.balanceTimer=setInterval(()=>{
             if(!running)return;
+
             balance+=Math.random()<0.5?1:-1;
             checkBalance();
+
         },1500);
     }
 }
 
 function checkBalance(){
     if(Math.abs(balance)>=3){
-        clearInterval(gameData.balanceTimer);
+        if(gameData.balanceTimer){
+            clearInterval(gameData.balanceTimer);
+            gameData.balanceTimer=null;
+        }
+
         endGame();
     }else{
         addScore();
@@ -1039,24 +1172,28 @@ function checkBalance(){
     }
 }
 
-/* =================================
-   20. EMOJI PANIC
-================================= */
+/* 20. EMOJI PANIC */
 
 function panicGame(){
     arena.innerHTML="";
+
     const choices=[
         {e:"🐶",a:"BARK"},
         {e:"🐱",a:"MEOW"},
         {e:"🐸",a:"JUMP"},
         {e:"🐍",a:"SLITHER"}
     ];
+
     const item=randomItem(choices);
+
     const display=document.createElement("div");
     display.className="big";
     display.textContent=item.e;
+
     arena.appendChild(display);
+
     message.textContent="What should it do?";
+
     shuffleArray(["BARK","MEOW","JUMP","SLITHER"]).forEach(a=>{
         showButton(a,()=>{
             if(a===item.a){
@@ -1069,9 +1206,7 @@ function panicGame(){
     });
 }
 
-/* =================================
-   GAME END
-================================= */
+/* GAME END */
 
 function endGame(){
     if(!running)return;
@@ -1079,6 +1214,7 @@ function endGame(){
     stopGame();
 
     const oldBest=Number(localStorage.getItem("playpop_"+current)||0);
+
     if(score>oldBest){
         localStorage.setItem("playpop_"+current,score);
         best=score;
@@ -1087,22 +1223,23 @@ function endGame(){
     document.getElementById("resultScore").textContent="Score: "+score;
     document.getElementById("resultBest").textContent="Personal best: "+best;
     document.getElementById("best").textContent=best;
+
     document.getElementById("resultTitle").textContent=
         score>=20?"AMAZING! 🏆":"GOOD TRY!";
 
     document.getElementById("result").classList.remove("hidden");
     document.getElementById("startButton").classList.remove("hidden");
     document.getElementById("startButton").textContent="PLAY AGAIN";
+
     arena.innerHTML="Game finished!";
     message.textContent="Can you beat your score?";
 }
 
-/* =================================
-   SHARE SCORE
-================================= */
+/* SHARE SCORE */
 
 function shareScore(){
     const title=games.find(g=>g[0]===current)[2];
+
     const text="I scored "+score+" in "+title+" on PlayPop! Can you beat me?";
 
     if(navigator.share){
@@ -1116,9 +1253,7 @@ function shareScore(){
     }
 }
 
-/* =================================
-   SMALL CLEANUP
-================================= */
+/* CLEANUP */
 
 window.addEventListener("pagehide",stopGame);
 
