@@ -220,6 +220,45 @@ button {
     margin:12px;
 }
 
+/* MEMORY MASTER */
+.memory-sequence {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-content:center;
+    align-items:center;
+    gap:7px;
+    width:100%;
+    max-width:100%;
+    max-height:calc(100% - 55px);
+    overflow-y:auto;
+    padding:6px;
+}
+
+.memory-sequence-tile {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 38px;
+    width:38px;
+    height:42px;
+    border-radius:9px;
+    background:#38385f;
+    font-size:clamp(20px,5vw,29px);
+}
+
+.memory-choices { flex:0 0 auto; }
+
+.memory-choice {
+    font-size:clamp(27px,8vw,38px);
+    min-height:75px!important;
+}
+
+.memory-flash {
+    transform:scale(.94);
+    filter:brightness(1.35);
+}
+
 /* SPEED RUSH FLY */
 
 .fly-target {
@@ -264,18 +303,11 @@ button {
     }
 }
 
-/* LASER ESCAPE - ENDLESS SURVIVAL */
-
-#arena.laser-arena {
-    height:74vh;
-    min-height:540px;
-    max-height:760px;
-    padding:8px;
-}
+/* LASER ESCAPE */
 
 .laser-field {
     position:absolute;
-    inset:12px 12px 82px;
+    inset:12px 12px 78px;
     display:grid;
     grid-template-columns:repeat(5,1fr);
     gap:5px;
@@ -291,34 +323,28 @@ button {
 
 .laser-beam {
     position:absolute;
-    left:2%;
-    width:96%;
-    height:15px;
+    left:4%;
+    width:92%;
+    height:13px;
     border-radius:20px;
     background:#ff315d;
     box-shadow:0 0 10px #ff315d,0 0 25px #ff315d;
-    animation:laserDrop var(--laser-speed,.75s) linear forwards;
+    animation:laserDrop .75s linear forwards;
 }
 
 .laser-warning {
     position:absolute;
-    left:2%;
-    top:8px;
-    width:96%;
+    left:4%;
+    width:92%;
     height:13px;
     border-radius:20px;
     background:#ffcf56;
     box-shadow:0 0 12px #ffcf56;
-    animation:laserPulse .18s infinite alternate;
-}
-
-@keyframes laserPulse {
-    from {opacity:.45}
-    to {opacity:1}
+    animation:laserDrop .75s linear forwards;
 }
 
 @keyframes laserDrop {
-    from {top:-18px;opacity:.5}
+    from {top:-18px;opacity:.4}
     to {top:calc(100% + 18px);opacity:1}
 }
 
@@ -327,10 +353,10 @@ button {
     bottom:8px;
     left:50%;
     transform:translateX(-50%);
-    font-size:38px;
+    font-size:35px;
     z-index:4;
     filter:drop-shadow(0 0 8px #62e6ff);
-    transition:left .1s ease;
+    transition:left .12s ease;
 }
 
 .laser-controls {
@@ -352,20 +378,7 @@ button {
     background:#ff315d30!important;
 }
 
-.laser-level {
-    position:absolute;
-    top:8px;
-    left:0;
-    right:0;
-    z-index:6;
-    color:#ffcf56;
-    font-weight:900;
-    font-size:14px;
-    pointer-events:none;
-    text-shadow:0 2px 5px #000;
-}
-
-/* WATERMELON SLICING - FALLING ROUND SLICES */
+/* WATERMELON SLICING */
 
 #arena.watermelon-arena {
     cursor:pointer;
@@ -375,171 +388,110 @@ button {
     background:radial-gradient(circle at 50% 42%,#304b43,#17172f 72%);
 }
 
-.melon-stage {
-    position:relative;
-    width:100%;
-    height:100%;
-    min-height:340px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:flex-start;
-    padding-top:38px;
-    overflow:hidden;
+.watermelon-whole {
+    font-size:clamp(105px,30vw,175px);
+    line-height:1.2;
+    filter:drop-shadow(0 10px 12px #0008);
+    transition:transform .12s;
+}
+
+.watermelon-whole.cut {
+    transform:scale(.88) rotate(-8deg);
+}
+
+.knife-swipe {
+    position:absolute;
+    top:25%;
+    left:42%;
+    font-size:65px;
     pointer-events:none;
+    opacity:0;
+}
+
+.knife-swipe.slice {
+    animation:knifeSlice .28s ease-out;
+}
+
+@keyframes knifeSlice {
+    0% {
+        opacity:0;
+        transform:translate(35px,-25px) rotate(-35deg) scale(.7);
+    }
+    35% {opacity:1}
+    100% {
+        opacity:0;
+        transform:translate(-35px,35px) rotate(25deg) scale(1.1);
+    }
 }
 
 .watermelon-hint {
     font-size:14px;
     color:#d8f6df;
-    font-weight:bold;
-    z-index:2;
 }
 
-.melon-fruit {
-    position:relative;
-    width:clamp(112px,34vw,160px);
-    height:clamp(112px,34vw,160px);
-    margin-top:28px;
-    border-radius:50%;
-    border:10px solid #238447;
-    background:radial-gradient(circle,#f52e50 0 69%,#ff6470 70% 73%,#e51e45 74%);
-    box-shadow:0 9px 18px #0008,inset 0 0 0 4px #8bd45c;
-    transition:transform .12s;
-    z-index:2;
+/* MEMORY MASTER RESPONSIVE SEQUENCE + WATERMELON FALLING SLICES */
+
+.memory-tile {
+    width:clamp(34px,8vw,48px);
+    height:clamp(34px,8vw,48px);
+    flex:0 0 clamp(34px,8vw,48px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    background:#38385f;
+    font-size:clamp(20px,5vw,30px);
 }
 
-.melon-fruit:before {
-    content:"";
-    position:absolute;
-    inset:13%;
-    border-radius:50%;
-    background:
-      radial-gradient(ellipse at 28% 30%,#24121b 0 3px,transparent 4px),
-      radial-gradient(ellipse at 65% 25%,#24121b 0 3px,transparent 4px),
-      radial-gradient(ellipse at 43% 58%,#24121b 0 3px,transparent 4px),
-      radial-gradient(ellipse at 72% 68%,#24121b 0 3px,transparent 4px),
-      radial-gradient(ellipse at 22% 73%,#24121b 0 3px,transparent 4px);
+.memory-options {
+    width:min(100%,320px);
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
 }
 
-.melon-fruit.cut {
-    animation:melonJolt .22s ease-out;
+.memory-options button {
+    min-width:0!important;
+    min-height:78px!important;
+    font-size:34px;
 }
 
-@keyframes melonJolt {
-    0% {transform:scale(1) rotate(0)}
-    35% {transform:scale(.9) rotate(-8deg)}
-    100% {transform:scale(1) rotate(0)}
-}
-
-.melon-knife {
-    position:absolute;
-    top:54px;
-    left:53%;
-    width:130px;
-    height:26px;
-    z-index:4;
-    transform:rotate(28deg);
-    transform-origin:15% 50%;
-    transition:transform .15s;
-}
-
-.melon-knife:before {
-    content:"";
-    position:absolute;
-    left:0;
-    top:0;
-    width:92px;
-    height:25px;
-    background:linear-gradient(160deg,#fff,#aeb9ca 55%,#eef3ff);
-    clip-path:polygon(0 0,100% 0,82% 100%,15% 78%);
-    border-radius:3px;
-}
-
-.melon-knife:after {
-    content:"";
-    position:absolute;
-    left:86px;
-    top:2px;
-    width:43px;
-    height:22px;
-    border-radius:5px;
-    background:linear-gradient(#b66a32,#713817);
-    box-shadow:inset 0 2px #e7a45f;
-}
-
-.melon-knife.slice {
-    animation:knifeSwing .28s ease-out;
-}
-
-@keyframes knifeSwing {
-    0% {transform:rotate(28deg) translate(0,0)}
-    40% {transform:rotate(48deg) translate(-12px,24px)}
-    100% {transform:rotate(28deg) translate(0,0)}
+.memory-countdown {
+    font-size:20px;
+    font-weight:800;
+    color:#ffcf56;
 }
 
 .melon-stack {
     position:absolute;
-    bottom:38px;
-    left:8px;
-    right:8px;
-    min-height:82px;
+    left:5px;
+    right:5px;
+    bottom:4px;
     display:flex;
-    align-items:flex-end;
+    flex-wrap:wrap;
     justify-content:center;
-    gap:4px;
-    overflow:hidden;
-    z-index:3;
+    align-items:flex-end;
+    gap:3px;
+    pointer-events:none;
 }
 
 .melon-slice {
-    flex:0 0 46px;
-    width:46px;
-    height:46px;
-    border-radius:50%;
-    border:5px solid #238447;
-    background:radial-gradient(circle,#f52e50 0 67%,#ff7580 69% 73%,#d91c43 74%);
-    box-shadow:0 4px 8px #0008;
-    position:relative;
-    animation:sliceFall .38s cubic-bezier(.2,.8,.3,1) both;
-}
-
-.melon-slice:after {
-    content:"";
     position:absolute;
-    width:5px;
-    height:8px;
-    border-radius:50%;
-    background:#24121b;
-    left:11px;
-    top:11px;
-    box-shadow:13px 5px #24121b,7px 18px #24121b;
+    font-size:clamp(24px,7vw,40px);
+    pointer-events:none;
+    animation:melonFall .75s cubic-bezier(.2,.7,.3,1) forwards;
 }
 
-@keyframes sliceFall {
+@keyframes melonFall {
     0% {
-        transform:translateY(-120px) rotate(-25deg) scale(.8);
-        opacity:.3;
+        transform:translate(0,-35px) rotate(-25deg) scale(.7);
+        opacity:0;
     }
-    65% {
-        transform:translateY(8px) rotate(12deg) scale(1.08);
-        opacity:1;
-    }
+    20% {opacity:1}
     100% {
-        transform:translateY(0) rotate(0) scale(1);
+        transform:translate(var(--drift),240px) rotate(150deg) scale(1);
         opacity:1;
     }
-}
-
-.melon-counter {
-    position:absolute;
-    bottom:8px;
-    left:0;
-    right:0;
-    color:#ffcf56;
-    font-weight:900;
-    font-size:15px;
-    z-index:5;
 }
 
 footer {
@@ -549,9 +501,9 @@ footer {
 }
 
 @media(max-width:360px) {
-    .game-grid { gap:8px; }
-    .card { padding:12px 7px; }
-    .card h3 { font-size:13px; }
+    .game-grid {gap:8px;}
+    .card {padding:12px 7px;}
+    .card h3 {font-size:13px;}
 }
 </style>
 </head>
@@ -739,7 +691,7 @@ function startGame(){
     gameData={};
 
     document.getElementById("score").textContent=0;
-    document.getElementById("time").textContent=current==="laser"?"∞":seconds;
+    document.getElementById("time").textContent=seconds;
     document.getElementById("result").classList.add("hidden");
     document.getElementById("startButton").classList.add("hidden");
 
@@ -747,7 +699,9 @@ function startGame(){
 
     prepareGame();
 
-    if(current!=="laser"){
+    if(current==="laser") {
+        document.getElementById("time").textContent="∞";
+    } else {
         interval=setInterval(()=>{
             if(!running)return;
             seconds--;
@@ -764,6 +718,7 @@ function stopGame(){
     interval=null;
 
     if(gameData.timeout)clearTimeout(gameData.timeout);
+    if(gameData.memoryCountdown)clearInterval(gameData.memoryCountdown);
     if(gameData.flyMovement)clearInterval(gameData.flyMovement);
     if(gameData.balanceTimer)clearInterval(gameData.balanceTimer);
     if(gameData.laserTimers)gameData.laserTimers.forEach(t=>clearTimeout(t));
@@ -772,6 +727,7 @@ function stopGame(){
     arena.onpointerup=null;
 
     gameData.timeout=null;
+    gameData.memoryCountdown=null;
     gameData.flyMovement=null;
     gameData.balanceTimer=null;
     gameData.laserTimers=[];
@@ -802,11 +758,8 @@ function showButton(text,action,cls="action"){
 function prepareGame(){
     arena.onpointerdown=null;
     arena.onpointerup=null;
-    arena.classList.remove("watermelon-arena","laser-arena");
+    arena.classList.remove("watermelon-arena");
     arena.style.padding="15px";
-    arena.style.height="";
-    arena.style.minHeight="";
-    arena.style.maxHeight="";
     arena.innerHTML="";
 
     if(!running)return;
@@ -932,22 +885,14 @@ function spawnColour(){
     }
 }
 
-/* 3. LASER ESCAPE - ENDLESS MODE */
+/* 3. LASER ESCAPE */
 
 function laserEscape(){
     arena.innerHTML="";
-    arena.classList.add("laser-arena");
     arena.style.padding="8px";
-
     gameData.playerLane=2;
     gameData.laserTimers=[];
-    gameData.level=1;
-
-    const levelLabel=document.createElement("div");
-    levelLabel.className="laser-level";
-    levelLabel.id="laserLevel";
-    levelLabel.textContent="LEVEL 1 · EVERY 25 POINTS GETS HARDER";
-    arena.appendChild(levelLabel);
+    gameData.laserBusy=false;
 
     const field=document.createElement("div");
     field.className="laser-field";
@@ -984,7 +929,11 @@ function laserEscape(){
     function movePlayer(dir){
         if(!running)return;
 
-        gameData.playerLane=Math.max(0,Math.min(4,gameData.playerLane+dir));
+        gameData.playerLane=Math.max(
+            0,
+            Math.min(4,gameData.playerLane+dir)
+        );
+
         player.style.left=((gameData.playerLane+.5)*20)+"%";
     }
 
@@ -993,13 +942,13 @@ function laserEscape(){
 
     let touchX=null;
 
-    arena.onpointerdown=e=>{
-        if(!running||e.target.closest("button"))return;
+    arena.onpointerdown=(e)=>{
+        if(!running || e.target.closest("button"))return;
         touchX=e.clientX;
     };
 
-    arena.onpointerup=e=>{
-        if(!running||touchX===null)return;
+    arena.onpointerup=(e)=>{
+        if(!running || touchX===null)return;
 
         const dx=e.clientX-touchX;
 
@@ -1010,102 +959,79 @@ function laserEscape(){
         touchX=null;
     };
 
-    message.textContent="ENDLESS MODE: survive! Every 25 points adds more and faster lasers.";
+    message.textContent="Dodge the glowing laser beams! Use arrows or swipe.";
 
     scheduleLaser();
 }
 
 function scheduleLaser(){
-    if(!running||current!=="laser")return;
+    if(!running || current!=="laser")return;
 
     const level=Math.floor(score/25)+1;
-
-    if(level!==gameData.level){
-        gameData.level=level;
-
-        const label=document.getElementById("laserLevel");
-
-        if(label){
-            label.textContent="LEVEL "+level+" · "+Math.min(4,level)+" LASER(S) PER WAVE";
-        }
-
-        message.textContent="🔥 LEVEL "+level+"! More lasers. Faster attacks!";
-
-        if(navigator.vibrate){
-            navigator.vibrate([35,35,70]);
-        }
-    }
-
-    const delay=Math.max(230,850-(level-1)*105);
+    const intervalMs=Math.max(230,850-(level-1)*105);
+    const warningMs=Math.max(180,650-(level-1)*65);
+    const beamDuration=Math.max(300,900-(level-1)*115);
+    const count=Math.min(4,level);
 
     const timer=setTimeout(()=>{
-        if(!running||current!=="laser")return;
+        if(!running || current!=="laser")return;
 
-        const lanes=[0,1,2,3,4].sort(()=>Math.random()-.5);
-        const beamCount=Math.min(4,level);
-        const selected=lanes.slice(0,beamCount);
-        const duration=Math.max(300,900-(level-1)*115);
+        const chosen=[];
 
-        let remaining=selected.length;
-        let waveFailed=false;
+        while(chosen.length<count){
+            const n=Math.floor(Math.random()*5);
 
-        selected.forEach((laneIndex,index)=>{
-            const laneEl=arena.querySelector('.laser-lane[data-lane="'+laneIndex+'"]');
+            if(!chosen.includes(n)){
+                chosen.push(n);
+            }
+        }
+
+        chosen.forEach(laneIndex=>{
+            const laneEl=arena.querySelector(
+                '.laser-lane[data-lane="'+laneIndex+'"]'
+            );
 
             if(!laneEl)return;
 
-            const warning=document.createElement("div");
-            warning.className="laser-warning";
-            laneEl.appendChild(warning);
+            const beam=document.createElement("div");
+            beam.className="laser-warning";
+            beam.style.animationDuration=(beamDuration/1000)+"s";
 
-            const warnTimer=setTimeout(()=>{
-                if(!running||current!=="laser")return;
+            laneEl.appendChild(beam);
 
-                warning.remove();
+            const activeTimer=setTimeout(()=>{
+                if(!running || current!=="laser")return;
 
-                const beam=document.createElement("div");
                 beam.className="laser-beam";
-                beam.style.setProperty("--laser-speed",duration+"ms");
+                beam.style.animationDuration=(beamDuration/1000)+"s";
 
-                laneEl.appendChild(beam);
                 laneEl.classList.add("laser-lane-hit");
 
-                const hitTimer=setTimeout(()=>{
-                    if(!running||current!=="laser")return;
+                if(gameData.playerLane===laneIndex){
+                    endGame();
+                    return;
+                }
 
-                    if(gameData.playerLane===laneIndex){
-                        waveFailed=true;
-                        endGame();
-                        return;
-                    }
-
-                    remaining--;
-
+                const clearTimer=setTimeout(()=>{
                     beam.remove();
                     laneEl.classList.remove("laser-lane-hit");
+                },beamDuration);
 
-                    if(remaining===0&&!waveFailed){
-                        addScore(1);
-                        scheduleLaser();
-                    }
+                gameData.laserTimers.push(clearTimer);
 
-                },Math.floor(duration*.82));
+            },warningMs);
 
-                gameData.laserTimers.push(hitTimer);
-
-                const removeTimer=setTimeout(()=>{
-                    beam.remove();
-                    laneEl.classList.remove("laser-lane-hit");
-                },duration+100);
-
-                gameData.laserTimers.push(removeTimer);
-
-            },180+index*55);
-
-            gameData.laserTimers.push(warnTimer);
+            gameData.laserTimers.push(activeTimer);
         });
 
-    },delay);
+        addScore();
+
+        message.textContent="Level "+level+" — dodge "+count+
+            " laser"+(count===1?"":"s")+"!";
+
+        scheduleLaser();
+
+    },intervalMs);
 
     gameData.laserTimers.push(timer);
 }
@@ -1115,39 +1041,36 @@ function scheduleLaser(){
 function watermelonGame(){
     arena.innerHTML="";
     arena.classList.add("watermelon-arena");
-    arena.style.padding="8px";
+    arena.style.padding="15px";
 
     arena.innerHTML=`
-      <div class="melon-stage">
-        <div class="watermelon-hint">🍉 TAP ANYWHERE TO SLICE!</div>
-        <div class="melon-fruit" id="melonWhole"></div>
-        <div class="melon-knife" id="melonKnife"></div>
-        <div class="melon-stack" id="melonPieces"></div>
-        <div class="melon-counter" id="melonCount">Pieces cut: 0</div>
-      </div>
+      <div class="watermelon-hint">🍉 TAP ANYWHERE TO SLICE!</div>
+      <div class="watermelon-whole" id="melonWhole">🍉</div>
+      <div class="knife-swipe" id="knifeSwipe">🔪</div>
+      <div class="watermelon-hint" id="melonCount">Pieces cut: 0</div>
+      <div class="melon-stack" id="melonStack"></div>
     `;
 
     gameData.pieces=0;
 
-    message.textContent="Tap anywhere in the play area. Watch each watermelon slice fall!";
+    message.textContent="Tap anywhere in the play area to slice the watermelon!";
 
-    arena.onpointerdown=e=>{
-        if(!running||current!=="fingers")return;
+    arena.onpointerdown=(e)=>{
+        if(!running || current!=="fingers")return;
 
         e.preventDefault();
 
         gameData.pieces++;
         addScore();
 
-        const fruit=document.getElementById("melonWhole");
-        const knife=document.getElementById("melonKnife");
-        const stack=document.getElementById("melonPieces");
+        const whole=document.getElementById("melonWhole");
+        const knife=document.getElementById("knifeSwipe");
         const count=document.getElementById("melonCount");
 
-        if(fruit){
-            fruit.classList.remove("cut");
-            void fruit.offsetWidth;
-            fruit.classList.add("cut");
+        if(whole){
+            whole.classList.remove("cut");
+            void whole.offsetWidth;
+            whole.classList.add("cut");
         }
 
         if(knife){
@@ -1156,22 +1079,39 @@ function watermelonGame(){
             knife.classList.add("slice");
         }
 
-        if(stack){
-            const slice=document.createElement("div");
-            slice.className="melon-slice";
-            stack.appendChild(slice);
-
-            while(stack.children.length>8){
-                stack.removeChild(stack.firstChild);
-            }
-        }
-
         if(count){
             count.textContent="Pieces cut: "+gameData.pieces;
         }
 
+        const slice=document.createElement("div");
+        slice.className="melon-slice";
+        slice.textContent="🍉";
+
+        const rect=arena.getBoundingClientRect();
+
+        slice.style.left=Math.max(
+            4,
+            Math.min(rect.width-48,e.clientX-rect.left-18)
+        )+"px";
+
+        slice.style.top=Math.max(
+            45,
+            Math.min(rect.height-120,e.clientY-rect.top-15)
+        )+"px";
+
+        slice.style.setProperty(
+            "--drift",
+            (Math.random()*100-50)+"px"
+        );
+
+        arena.appendChild(slice);
+
+        setTimeout(()=>{
+            if(slice.isConnected)slice.remove();
+        },850);
+
         if(navigator.vibrate){
-            navigator.vibrate(15);
+            navigator.vibrate(12);
         }
     };
 }
@@ -1184,43 +1124,123 @@ function memoryGame(){
     arena.innerHTML="";
 
     if(!gameData.sequence){
-        gameData.sequence=[];
-        gameData.sequence.push(randomItem(colours));
+        gameData.sequence=[randomItem(colours)];
     }
 
-    message.textContent="Watch the sequence!";
+    const displaySeconds=
+        gameData.sequence.length<=5 ? 5 :
+        gameData.sequence.length<=11 ? 10 : 15;
+
+    let remaining=displaySeconds;
+
+    const heading=document.createElement("div");
+    heading.className="info";
+    heading.id="memoryCountdown";
+    heading.textContent="Remember the sequence: "+remaining+"s";
+
+    arena.appendChild(heading);
 
     const display=document.createElement("div");
-    display.className="big";
-    display.textContent=gameData.sequence.join(" ");
+    display.className="memory-sequence";
+    display.setAttribute("aria-label","Colour sequence to remember");
+
+    gameData.sequence.forEach((colour)=>{
+        const tile=document.createElement("span");
+        tile.className="memory-sequence-tile";
+        tile.textContent=colour;
+        display.appendChild(tile);
+    });
 
     arena.appendChild(display);
 
-    gameData.timeout=setTimeout(()=>{
-        if(!running)return;
+    message.textContent="Remember the colours in the exact order.";
 
-        arena.innerHTML="";
-        message.textContent="Repeat the sequence!";
-        gameData.input=[];
+    if(gameData.memoryCountdown){
+        clearInterval(gameData.memoryCountdown);
+    }
 
-        gameData.sequence.forEach((v)=>{
-            showButton(v,()=>{
-                gameData.input.push(v);
+    gameData.memoryCountdown=setInterval(()=>{
+        if(!running){
+            clearInterval(gameData.memoryCountdown);
+            return;
+        }
 
-                if(gameData.input.length===gameData.sequence.length){
-                    if(gameData.input.every((x,j)=>x===gameData.sequence[j])){
-                        addScore();
-                        gameData.sequence.push(randomItem(colours));
-                        memoryGame();
-                    }else{
-                        message.textContent="Incorrect sequence!";
-                        endGame();
-                    }
-                }
-            });
+        remaining--;
+
+        const counter=document.getElementById("memoryCountdown");
+
+        if(counter){
+            counter.textContent="Remember the sequence: "+remaining+"s";
+        }
+
+        if(remaining<=0){
+            clearInterval(gameData.memoryCountdown);
+            gameData.memoryCountdown=null;
+            showMemoryChoices();
+        }
+
+    },1000);
+}
+
+function showMemoryChoices(){
+    if(!running)return;
+
+    arena.innerHTML="";
+    message.textContent="Repeat the full sequence using the four colours.";
+
+    gameData.input=[];
+
+    const progress=document.createElement("div");
+    progress.className="info";
+    progress.id="memoryProgress";
+    progress.textContent="0 / "+gameData.sequence.length;
+
+    arena.appendChild(progress);
+
+    const choices=document.createElement("div");
+    choices.className="answer-grid memory-choices";
+
+    colours.forEach((colour)=>{
+        const button=document.createElement("button");
+
+        button.className="action memory-choice";
+        button.textContent=colour;
+        button.setAttribute("aria-label","Choose "+colour);
+
+        button.addEventListener("click",()=>{
+            if(!running)return;
+
+            const expectedColour=
+                gameData.sequence[gameData.input.length];
+
+            if(colour!==expectedColour){
+                message.textContent="Incorrect sequence! Game over.";
+                endGame();
+                return;
+            }
+
+            gameData.input.push(colour);
+
+            progress.textContent=
+                gameData.input.length+" / "+gameData.sequence.length;
+
+            button.classList.add("memory-flash");
+
+            setTimeout(()=>{
+                button.classList.remove("memory-flash");
+            },120);
+
+            if(gameData.input.length===gameData.sequence.length){
+                addScore();
+                gameData.sequence.push(randomItem(colours));
+                memoryGame();
+            }
         });
 
-    },1200);
+        choices.appendChild(button);
+    });
+
+    arena.appendChild(choices);
 }
 
 /* 6. NUMBER NINJA */
@@ -1244,8 +1264,12 @@ function numberGame(){
         arena.innerHTML="";
         message.textContent="Which number did you see?";
 
-        shuffleArray([number,randomNumber(),randomNumber(),randomNumber()])
-        .forEach(n=>{
+        shuffleArray([
+            number,
+            randomNumber(),
+            randomNumber(),
+            randomNumber()
+        ]).forEach(n=>{
             showButton(n,()=>{
                 if(n===gameData.number){
                     addScore();
@@ -1293,7 +1317,8 @@ function emojiGame(){
         arena.innerHTML="";
         message.textContent="Select the last emoji!";
 
-        const correct=gameData.sequence[gameData.sequence.length-1];
+        const correct=
+            gameData.sequence[gameData.sequence.length-1];
 
         shuffleArray([
             correct,
@@ -1409,7 +1434,8 @@ function stackGame(){
     const bar=document.createElement("div");
     bar.style.width="100%";
     bar.style.height="25px";
-    bar.style.background="linear-gradient(90deg,#ffcf56 0 40%,#24a879 40% 60%,#ffcf56 60%)";
+    bar.style.background=
+        "linear-gradient(90deg,#ffcf56 0 40%,#24a879 40% 60%,#ffcf56 60%)";
 
     arena.appendChild(bar);
 
