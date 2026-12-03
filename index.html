@@ -4,117 +4,613 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>PlayPop - Mini Game Arcade</title>
+
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:#101024;color:white;font-family:Arial,sans-serif;touch-action:manipulation}
-body{text-align:center}
-header{background:#191936;padding:20px;border-bottom:1px solid #34345b}
-.logo{font-size:32px;font-weight:900;color:#ffcf56}
-.tagline{color:#aaaacb;font-size:13px;margin-top:5px}
-.container{max-width:700px;margin:auto;padding:20px 14px 50px}
-h1{font-size:27px}
-.subtitle{color:#b9b9d5;line-height:1.5}
-.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:25px}
-.card{background:#202044;border:1px solid #39395e;border-radius:17px;padding:16px 10px;min-width:0}
-.card-icon{font-size:35px}
-.card h3{font-size:15px;margin:10px 0 5px}
-.card p{color:#aaaacb;font-size:11px;min-height:28px;line-height:1.4}
-button{border:0;border-radius:12px;padding:13px 17px;font-size:15px;font-weight:bold;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.play{width:100%;background:#ffcf56;color:#17172d;margin-top:8px}
-.secondary{background:#38385f;color:white;margin:5px}
-.screen{display:none;background:#202044;border:1px solid #39395e;border-radius:20px;padding:17px;margin-top:20px}
-.back{display:block;background:none;color:#ffcf56;padding:5px}
-.stats{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;margin:15px 0}
-.stat{background:#38385f;padding:10px 13px;border-radius:10px;font-size:14px;font-weight:bold}
-#arena{min-height:380px;height:55vh;max-height:520px;background:#17172f;border-radius:17px;margin:15px 0;padding:15px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;overflow:hidden;position:relative;touch-action:none}
-#arena button{min-width:65px;min-height:55px}
-.action{background:#ffcf56;color:#17172d}
-.danger{background:#e94d62;color:white}
-.good{background:#24a879;color:white}
-.info{color:#c4c4dd;min-height:28px;line-height:1.5}
-.big{font-size:30px;font-weight:900}
-.target{width:75px;height:75px;border-radius:50%;font-size:25px}
-.answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
-.answer-grid button{min-width:0;min-height:65px}
-.hidden{display:none!important}
-.result{padding:20px 5px}
-.result-icon{font-size:65px}
-.best{color:#ffcf56;margin:12px}
+* {
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
 
-/* SPEED RUSH */
-.fly-target{position:absolute;width:65px;height:65px;min-width:65px!important;min-height:65px!important;padding:0;border-radius:50%;background:#ffcf56;font-size:36px;display:flex;justify-content:center;align-items:center;box-shadow:0 0 18px #ffcf5680;transition:left .18s ease-out,top .18s ease-out;z-index:5;touch-action:none}
-.fly-target:active{transform:scale(.8)}
-.swat-effect{position:absolute;font-size:35px;pointer-events:none;z-index:10;animation:swat .35s forwards}
-@keyframes swat{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.8) rotate(35deg);opacity:0}}
+html,body {
+    margin:0;
+    padding:0;
+    background:#101024;
+    color:white;
+    font-family:Arial,sans-serif;
+    touch-action:manipulation;
+}
 
-/* LASER ESCAPE */
-.laser-field{position:absolute;inset:12px 12px 78px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;align-items:stretch}
-.laser-lane{position:relative;border-radius:10px;background:#ffffff08;overflow:hidden}
-.laser-beam{position:absolute;left:4%;width:92%;height:13px;border-radius:20px;background:#ff315d;box-shadow:0 0 10px #ff315d,0 0 25px #ff315d;animation:laserDrop .75s linear forwards}
-.laser-warning{position:absolute;left:4%;width:92%;height:13px;border-radius:20px;background:#ffcf56;box-shadow:0 0 12px #ffcf56;animation:laserDrop .75s linear forwards}
-@keyframes laserDrop{from{top:-18px;opacity:.4}to{top:calc(100% + 18px);opacity:1}}
-.laser-player{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:35px;z-index:4;filter:drop-shadow(0 0 8px #62e6ff);transition:left .12s ease}
-.laser-controls{position:absolute;bottom:8px;left:10px;right:10px;display:flex;justify-content:space-between;z-index:5}
-.laser-controls button{min-width:85px!important;min-height:48px!important}
-.laser-lane-hit{background:#ff315d30!important}
+body { text-align:center; }
 
-/* WATERMELON SLICE */
-#arena.watermelon-arena{cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;background:radial-gradient(circle at 50% 42%,#304b43,#17172f 72%)}
-.watermelon-whole{font-size:clamp(105px,30vw,175px);line-height:1.2;filter:drop-shadow(0 10px 12px #0008);transition:transform .12s}
-.watermelon-whole.cut{transform:scale(.88) rotate(-8deg)}
-.watermelon-pieces{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;max-width:95%;font-size:clamp(25px,7vw,42px);min-height:55px}
-.knife-swipe{position:absolute;top:25%;left:42%;font-size:65px;pointer-events:none;opacity:0}
-.knife-swipe.slice{animation:knifeSlice .28s ease-out}
-@keyframes knifeSlice{0%{opacity:0;transform:translate(35px,-25px) rotate(-35deg) scale(.7)}35%{opacity:1}100%{opacity:0;transform:translate(-35px,35px) rotate(25deg) scale(1.1)}}
-.watermelon-hint{font-size:14px;color:#d8f6df}
-footer{padding:20px;color:#777794;font-size:12px}
-@media(max-width:360px){.game-grid{gap:8px}.card{padding:12px 7px}.card h3{font-size:13px}}
+header {
+    background:#191936;
+    padding:20px;
+    border-bottom:1px solid #34345b;
+}
+
+.logo {
+    font-size:32px;
+    font-weight:900;
+    color:#ffcf56;
+}
+
+.tagline {
+    color:#aaaacb;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.container {
+    max-width:700px;
+    margin:auto;
+    padding:20px 14px 50px;
+}
+
+h1 { font-size:27px; }
+
+.subtitle {
+    color:#b9b9d5;
+    line-height:1.5;
+}
+
+.game-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    margin-top:25px;
+}
+
+.card {
+    background:#202044;
+    border:1px solid #39395e;
+    border-radius:17px;
+    padding:16px 10px;
+    min-width:0;
+}
+
+.card-icon { font-size:35px; }
+
+.card h3 {
+    font-size:15px;
+    margin:10px 0 5px;
+}
+
+.card p {
+    color:#aaaacb;
+    font-size:11px;
+    min-height:28px;
+    line-height:1.4;
+}
+
+button {
+    border:0;
+    border-radius:12px;
+    padding:13px 17px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+}
+
+.play {
+    width:100%;
+    background:#ffcf56;
+    color:#17172d;
+    margin-top:8px;
+}
+
+.secondary {
+    background:#38385f;
+    color:white;
+    margin:5px;
+}
+
+.screen {
+    display:none;
+    background:#202044;
+    border:1px solid #39395e;
+    border-radius:20px;
+    padding:17px;
+    margin-top:20px;
+}
+
+.back {
+    display:block;
+    background:none;
+    color:#ffcf56;
+    padding:5px;
+}
+
+.stats {
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:15px 0;
+}
+
+.stat {
+    background:#38385f;
+    padding:10px 13px;
+    border-radius:10px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+#arena {
+    min-height:380px;
+    height:55vh;
+    max-height:520px;
+    background:#17172f;
+    border-radius:17px;
+    margin:15px 0;
+    padding:15px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    overflow:hidden;
+    position:relative;
+    touch-action:none;
+}
+
+#arena button {
+    min-width:65px;
+    min-height:55px;
+}
+
+.action {
+    background:#ffcf56;
+    color:#17172d;
+}
+
+.danger {
+    background:#e94d62;
+    color:white;
+}
+
+.good {
+    background:#24a879;
+    color:white;
+}
+
+.info {
+    color:#c4c4dd;
+    min-height:28px;
+    line-height:1.5;
+}
+
+.big {
+    font-size:30px;
+    font-weight:900;
+}
+
+.target {
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    font-size:25px;
+}
+
+.answer-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    width:100%;
+}
+
+.answer-grid button {
+    min-width:0;
+    min-height:65px;
+}
+
+.hidden { display:none!important; }
+
+.result {
+    padding:20px 5px;
+}
+
+.result-icon { font-size:65px; }
+
+.best {
+    color:#ffcf56;
+    margin:12px;
+}
+
+/* SPEED RUSH FLY */
+
+.fly-target {
+    position:absolute;
+    width:65px;
+    height:65px;
+    min-width:65px!important;
+    min-height:65px!important;
+    padding:0;
+    border-radius:50%;
+    background:#ffcf56;
+    font-size:36px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 0 18px #ffcf5680;
+    transition:left 0.18s ease-out, top 0.18s ease-out;
+    z-index:5;
+    touch-action:none;
+}
+
+.fly-target:active {
+    transform:scale(0.8);
+}
+
+.swat-effect {
+    position:absolute;
+    font-size:35px;
+    pointer-events:none;
+    z-index:10;
+    animation:swat 0.35s forwards;
+}
+
+@keyframes swat {
+    0% {
+        transform:scale(0.5) rotate(0deg);
+        opacity:1;
+    }
+    100% {
+        transform:scale(1.8) rotate(35deg);
+        opacity:0;
+    }
+}
+
+/* LASER ESCAPE - ENDLESS SURVIVAL */
+
+#arena.laser-arena {
+    height:74vh;
+    min-height:540px;
+    max-height:760px;
+    padding:8px;
+}
+
+.laser-field {
+    position:absolute;
+    inset:12px 12px 82px;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:5px;
+    align-items:stretch;
+}
+
+.laser-lane {
+    position:relative;
+    border-radius:10px;
+    background:#ffffff08;
+    overflow:hidden;
+}
+
+.laser-beam {
+    position:absolute;
+    left:2%;
+    width:96%;
+    height:15px;
+    border-radius:20px;
+    background:#ff315d;
+    box-shadow:0 0 10px #ff315d,0 0 25px #ff315d;
+    animation:laserDrop var(--laser-speed,.75s) linear forwards;
+}
+
+.laser-warning {
+    position:absolute;
+    left:2%;
+    top:8px;
+    width:96%;
+    height:13px;
+    border-radius:20px;
+    background:#ffcf56;
+    box-shadow:0 0 12px #ffcf56;
+    animation:laserPulse .18s infinite alternate;
+}
+
+@keyframes laserPulse {
+    from {opacity:.45}
+    to {opacity:1}
+}
+
+@keyframes laserDrop {
+    from {top:-18px;opacity:.5}
+    to {top:calc(100% + 18px);opacity:1}
+}
+
+.laser-player {
+    position:absolute;
+    bottom:8px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:38px;
+    z-index:4;
+    filter:drop-shadow(0 0 8px #62e6ff);
+    transition:left .1s ease;
+}
+
+.laser-controls {
+    position:absolute;
+    bottom:8px;
+    left:10px;
+    right:10px;
+    display:flex;
+    justify-content:space-between;
+    z-index:5;
+}
+
+.laser-controls button {
+    min-width:85px!important;
+    min-height:48px!important;
+}
+
+.laser-lane-hit {
+    background:#ff315d30!important;
+}
+
+.laser-level {
+    position:absolute;
+    top:8px;
+    left:0;
+    right:0;
+    z-index:6;
+    color:#ffcf56;
+    font-weight:900;
+    font-size:14px;
+    pointer-events:none;
+    text-shadow:0 2px 5px #000;
+}
+
+/* WATERMELON SLICING - FALLING ROUND SLICES */
+
+#arena.watermelon-arena {
+    cursor:pointer;
+    user-select:none;
+    -webkit-user-select:none;
+    touch-action:none;
+    background:radial-gradient(circle at 50% 42%,#304b43,#17172f 72%);
+}
+
+.melon-stage {
+    position:relative;
+    width:100%;
+    height:100%;
+    min-height:340px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding-top:38px;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.watermelon-hint {
+    font-size:14px;
+    color:#d8f6df;
+    font-weight:bold;
+    z-index:2;
+}
+
+.melon-fruit {
+    position:relative;
+    width:clamp(112px,34vw,160px);
+    height:clamp(112px,34vw,160px);
+    margin-top:28px;
+    border-radius:50%;
+    border:10px solid #238447;
+    background:radial-gradient(circle,#f52e50 0 69%,#ff6470 70% 73%,#e51e45 74%);
+    box-shadow:0 9px 18px #0008,inset 0 0 0 4px #8bd45c;
+    transition:transform .12s;
+    z-index:2;
+}
+
+.melon-fruit:before {
+    content:"";
+    position:absolute;
+    inset:13%;
+    border-radius:50%;
+    background:
+      radial-gradient(ellipse at 28% 30%,#24121b 0 3px,transparent 4px),
+      radial-gradient(ellipse at 65% 25%,#24121b 0 3px,transparent 4px),
+      radial-gradient(ellipse at 43% 58%,#24121b 0 3px,transparent 4px),
+      radial-gradient(ellipse at 72% 68%,#24121b 0 3px,transparent 4px),
+      radial-gradient(ellipse at 22% 73%,#24121b 0 3px,transparent 4px);
+}
+
+.melon-fruit.cut {
+    animation:melonJolt .22s ease-out;
+}
+
+@keyframes melonJolt {
+    0% {transform:scale(1) rotate(0)}
+    35% {transform:scale(.9) rotate(-8deg)}
+    100% {transform:scale(1) rotate(0)}
+}
+
+.melon-knife {
+    position:absolute;
+    top:54px;
+    left:53%;
+    width:130px;
+    height:26px;
+    z-index:4;
+    transform:rotate(28deg);
+    transform-origin:15% 50%;
+    transition:transform .15s;
+}
+
+.melon-knife:before {
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:92px;
+    height:25px;
+    background:linear-gradient(160deg,#fff,#aeb9ca 55%,#eef3ff);
+    clip-path:polygon(0 0,100% 0,82% 100%,15% 78%);
+    border-radius:3px;
+}
+
+.melon-knife:after {
+    content:"";
+    position:absolute;
+    left:86px;
+    top:2px;
+    width:43px;
+    height:22px;
+    border-radius:5px;
+    background:linear-gradient(#b66a32,#713817);
+    box-shadow:inset 0 2px #e7a45f;
+}
+
+.melon-knife.slice {
+    animation:knifeSwing .28s ease-out;
+}
+
+@keyframes knifeSwing {
+    0% {transform:rotate(28deg) translate(0,0)}
+    40% {transform:rotate(48deg) translate(-12px,24px)}
+    100% {transform:rotate(28deg) translate(0,0)}
+}
+
+.melon-stack {
+    position:absolute;
+    bottom:38px;
+    left:8px;
+    right:8px;
+    min-height:82px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    gap:4px;
+    overflow:hidden;
+    z-index:3;
+}
+
+.melon-slice {
+    flex:0 0 46px;
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    border:5px solid #238447;
+    background:radial-gradient(circle,#f52e50 0 67%,#ff7580 69% 73%,#d91c43 74%);
+    box-shadow:0 4px 8px #0008;
+    position:relative;
+    animation:sliceFall .38s cubic-bezier(.2,.8,.3,1) both;
+}
+
+.melon-slice:after {
+    content:"";
+    position:absolute;
+    width:5px;
+    height:8px;
+    border-radius:50%;
+    background:#24121b;
+    left:11px;
+    top:11px;
+    box-shadow:13px 5px #24121b,7px 18px #24121b;
+}
+
+@keyframes sliceFall {
+    0% {
+        transform:translateY(-120px) rotate(-25deg) scale(.8);
+        opacity:.3;
+    }
+    65% {
+        transform:translateY(8px) rotate(12deg) scale(1.08);
+        opacity:1;
+    }
+    100% {
+        transform:translateY(0) rotate(0) scale(1);
+        opacity:1;
+    }
+}
+
+.melon-counter {
+    position:absolute;
+    bottom:8px;
+    left:0;
+    right:0;
+    color:#ffcf56;
+    font-weight:900;
+    font-size:15px;
+    z-index:5;
+}
+
+footer {
+    padding:20px;
+    color:#777794;
+    font-size:12px;
+}
+
+@media(max-width:360px) {
+    .game-grid { gap:8px; }
+    .card { padding:12px 7px; }
+    .card h3 { font-size:13px; }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">🎮 PlayPop</div>
-<div class="tagline">Play. Laugh. Compete. Repeat.</div>
+    <div class="logo">🎮 PlayPop</div>
+    <div class="tagline">Play. Laugh. Compete. Repeat.</div>
 </header>
 
 <div class="container">
+
 <section id="home">
-<h1>Welcome to PlayPop!</h1>
-<p class="subtitle">20 mini-games. Endless challenges. How good are you?</p>
-<div class="game-grid" id="gameGrid"></div>
+    <h1>Welcome to PlayPop!</h1>
+    <p class="subtitle">20 mini-games. Endless challenges. How good are you?</p>
+    <div class="game-grid" id="gameGrid"></div>
 </section>
 
 <section id="gameScreen" class="screen">
-<button class="back" onclick="goHome()">← Back to Games</button>
-<h1 id="gameTitle"></h1>
-<p class="subtitle" id="gameDescription"></p>
-<div class="stats">
-<div class="stat">⏱ <span id="time">30</span></div>
-<div class="stat">⭐ <span id="score">0</span></div>
-<div class="stat">🏆 <span id="best">0</span></div>
-</div>
-<div id="arena"></div>
-<p class="info" id="message" aria-live="polite"></p>
-<button id="startButton" class="play" onclick="startGame()">START GAME</button>
-<div id="result" class="result hidden">
-<div class="result-icon" id="resultIcon">🏆</div>
-<h2 id="resultTitle">Game Over!</h2>
-<h1 id="resultScore">0</h1>
-<p class="best" id="resultBest"></p>
-<button class="play" onclick="startGame()">PLAY AGAIN</button>
-<button class="secondary" onclick="shareScore()">SHARE SCORE</button>
-</div>
+    <button class="back" onclick="goHome()">← Back to Games</button>
+
+    <h1 id="gameTitle"></h1>
+    <p class="subtitle" id="gameDescription"></p>
+
+    <div class="stats">
+        <div class="stat">⏱ <span id="time">30</span></div>
+        <div class="stat">⭐ <span id="score">0</span></div>
+        <div class="stat">🏆 <span id="best">0</span></div>
+    </div>
+
+    <div id="arena"></div>
+    <p class="info" id="message" aria-live="polite"></p>
+
+    <button id="startButton" class="play" onclick="startGame()">START GAME</button>
+
+    <div id="result" class="result hidden">
+        <div class="result-icon" id="resultIcon">🏆</div>
+        <h2 id="resultTitle">Game Over!</h2>
+        <h1 id="resultScore">0</h1>
+        <p class="best" id="resultBest"></p>
+        <button class="play" onclick="startGame()">PLAY AGAIN</button>
+        <button class="secondary" onclick="shareScore()">SHARE SCORE</button>
+    </div>
 </section>
+
 </div>
 
 <footer>© PlayPop | Challenge your friends!</footer>
 
 <script>
-const games=[
+
+/* GAME DATA */
+
+const games = [
 ["speed","⚡","Speed Rush","Swat as many flying flies as possible."],
 ["red","🔴","Don't Touch Red","Tap green. Avoid red."],
 ["laser","⚡","Laser Escape","Dodge the lasers and survive!"],
-["fingers","🍉","Lightning Fingers","Tap anywhere to slice the watermelon!"],
+["fingers","👆","Lightning Fingers","Tap as fast as you can."],
 ["memory","🧠","Memory Master","Remember the colour sequence."],
 ["number","🔢","Number Ninja","Remember the number."],
 ["emoji","😵","Emoji Memory","Remember the emoji sequence."],
@@ -133,7 +629,7 @@ const games=[
 ["panic","🤯","Emoji Panic","Follow changing instructions."]
 ];
 
-const descriptions={
+const descriptions = {
 speed:"Swat the flying fly before it escapes!",
 red:"Tap green circles and avoid red circles.",
 laser:"Move left and right to dodge incoming laser beams. Survive for as long as you can!",
@@ -157,719 +653,1102 @@ panic:"Follow the changing emoji instructions."
 };
 
 const gameGrid=document.getElementById("gameGrid");
+
 games.forEach(g=>{
-const card=document.createElement("div");
-card.className="card";
-card.innerHTML=`<div class="card-icon">${g[1]}</div><h3>${g[2]}</h3><p>${g[3]}</p><button class="play">PLAY</button>`;
-card.querySelector("button").addEventListener("click",()=>openGame(g[0]));
-gameGrid.appendChild(card);
+    const card=document.createElement("div");
+    card.className="card";
+    card.innerHTML=`
+        <div class="card-icon">${g[1]}</div>
+        <h3>${g[2]}</h3>
+        <p>${g[3]}</p>
+        <button class="play">PLAY</button>
+    `;
+    card.querySelector("button").addEventListener("click",()=>openGame(g[0]));
+    gameGrid.appendChild(card);
 });
 
-let current="",score=0,seconds=30,interval=null,running=false,best=0;
-let round=0,step=0,sequence=[],expected=[],position=0,lane=1,direction=1;
-let balance=0,targetCount=0,currentAnswer="",reactionReady=false,reactionStart=0,actionCount=0;
+/* GAME ENGINE */
+
+let current="";
+let score=0;
+let seconds=30;
+let interval=null;
+let running=false;
+let best=0;
+let round=0;
+let step=0;
+let sequence=[];
+let expected=[];
+let position=0;
+let lane=1;
+let direction=1;
+let balance=0;
+let targetCount=0;
+let currentAnswer="";
+let reactionReady=false;
+let reactionStart=0;
+let actionCount=0;
 let gameData={};
+
 const arena=document.getElementById("arena");
 const message=document.getElementById("message");
 
 function openGame(id){
-stopGame();
-current=id;
-document.getElementById("home").style.display="none";
-document.getElementById("gameScreen").style.display="block";
-document.getElementById("gameTitle").textContent=games.find(g=>g[0]===id)[2];
-document.getElementById("gameDescription").textContent=descriptions[id];
-best=Number(localStorage.getItem("playpop_"+id)||0);
-document.getElementById("best").textContent=best;
-document.getElementById("score").textContent=0;
-document.getElementById("result").classList.add("hidden");
-document.getElementById("startButton").classList.remove("hidden");
-arena.innerHTML="Ready for a challenge?";
-message.textContent="Press Start when you're ready.";
+    stopGame();
+    current=id;
+
+    document.getElementById("home").style.display="none";
+    document.getElementById("gameScreen").style.display="block";
+
+    document.getElementById("gameTitle").textContent=games.find(g=>g[0]===id)[2];
+    document.getElementById("gameDescription").textContent=descriptions[id];
+
+    best=Number(localStorage.getItem("playpop_"+id)||0);
+
+    document.getElementById("best").textContent=best;
+    document.getElementById("score").textContent=0;
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("startButton").classList.remove("hidden");
+
+    arena.innerHTML="Ready for a challenge?";
+    message.textContent="Press Start when you're ready.";
 }
 
 function goHome(){
-stopGame();
-document.getElementById("gameScreen").style.display="none";
-document.getElementById("home").style.display="block";
+    stopGame();
+
+    document.getElementById("gameScreen").style.display="none";
+    document.getElementById("home").style.display="block";
 }
 
 function startGame(){
-stopGame();
-score=0;seconds=30;round=0;step=0;position=0;lane=1;direction=1;
-balance=0;targetCount=0;actionCount=0;running=true;reactionReady=false;gameData={};
-document.getElementById("score").textContent=0;
-document.getElementById("time").textContent=seconds;
-document.getElementById("result").classList.add("hidden");
-document.getElementById("startButton").classList.add("hidden");
-message.textContent="Good luck!";
-prepareGame();
-interval=setInterval(()=>{
-if(!running)return;
-seconds--;
-document.getElementById("time").textContent=seconds;
-if(seconds<=0)endGame();
-},1000);
+    stopGame();
+
+    score=0;
+    seconds=30;
+    round=0;
+    step=0;
+    position=0;
+    lane=1;
+    direction=1;
+    balance=0;
+    targetCount=0;
+    actionCount=0;
+    running=true;
+    reactionReady=false;
+    gameData={};
+
+    document.getElementById("score").textContent=0;
+    document.getElementById("time").textContent=current==="laser"?"∞":seconds;
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("startButton").classList.add("hidden");
+
+    message.textContent="Good luck!";
+
+    prepareGame();
+
+    if(current!=="laser"){
+        interval=setInterval(()=>{
+            if(!running)return;
+            seconds--;
+            document.getElementById("time").textContent=seconds;
+            if(seconds<=0)endGame();
+        },1000);
+    }
 }
 
 function stopGame(){
-running=false;
-if(interval)clearInterval(interval);
-interval=null;
-if(gameData.timeout)clearTimeout(gameData.timeout);
-if(gameData.flyMovement)clearInterval(gameData.flyMovement);
-if(gameData.balanceTimer)clearInterval(gameData.balanceTimer);
-if(gameData.laserTimers)gameData.laserTimers.forEach(t=>clearTimeout(t));
-arena.onpointerdown=null;
-arena.onpointerup=null;
-gameData.timeout=null;
-gameData.flyMovement=null;
-gameData.balanceTimer=null;
-gameData.laserTimers=[];
+    running=false;
+
+    if(interval)clearInterval(interval);
+    interval=null;
+
+    if(gameData.timeout)clearTimeout(gameData.timeout);
+    if(gameData.flyMovement)clearInterval(gameData.flyMovement);
+    if(gameData.balanceTimer)clearInterval(gameData.balanceTimer);
+    if(gameData.laserTimers)gameData.laserTimers.forEach(t=>clearTimeout(t));
+
+    arena.onpointerdown=null;
+    arena.onpointerup=null;
+
+    gameData.timeout=null;
+    gameData.flyMovement=null;
+    gameData.balanceTimer=null;
+    gameData.laserTimers=[];
 }
 
 function addScore(points=1){
-score+=points;
-document.getElementById("score").textContent=score;
+    score+=points;
+    document.getElementById("score").textContent=score;
 }
 
-function randomItem(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function randomItem(arr){
+    return arr[Math.floor(Math.random()*arr.length)];
+}
 
 function showButton(text,action,cls="action"){
-const b=document.createElement("button");
-b.className=cls;b.textContent=text;
-b.addEventListener("click",()=>{if(running)action()});
-arena.appendChild(b);
-return b;
+    const b=document.createElement("button");
+    b.className=cls;
+    b.textContent=text;
+
+    b.addEventListener("click",()=>{
+        if(running)action();
+    });
+
+    arena.appendChild(b);
+    return b;
 }
 
 function prepareGame(){
-arena.onpointerdown=null;
-arena.onpointerup=null;
-arena.classList.remove("watermelon-arena");
-arena.style.padding="15px";
-arena.innerHTML="";
-if(!running)return;
-switch(current){
-case "speed":spawnTarget();break;
-case "red":spawnColour();break;
-case "laser":laserEscape();break;
-case "fingers":watermelonGame();break;
-case "memory":memoryGame();break;
-case "number":numberGame();break;
-case "emoji":emojiGame();break;
-case "odd":oddGame();break;
-case "ball":ballGame();break;
-case "catch":catchGame();break;
-case "stack":stackGame();break;
-case "traffic":trafficGame();break;
-case "whack":whackGame();break;
-case "swipe":swipeGame();break;
-case "gravity":gravityGame();break;
-case "color":colorGame();break;
-case "pattern":patternGame();break;
-case "knife":knifeGame();break;
-case "balance":balanceGame();break;
-case "panic":panicGame();break;
-}
+    arena.onpointerdown=null;
+    arena.onpointerup=null;
+    arena.classList.remove("watermelon-arena","laser-arena");
+    arena.style.padding="15px";
+    arena.style.height="";
+    arena.style.minHeight="";
+    arena.style.maxHeight="";
+    arena.innerHTML="";
+
+    if(!running)return;
+
+    switch(current){
+        case "speed": spawnTarget(); break;
+        case "red": spawnColour(); break;
+        case "laser": laserEscape(); break;
+        case "fingers": watermelonGame(); break;
+        case "memory": memoryGame(); break;
+        case "number": numberGame(); break;
+        case "emoji": emojiGame(); break;
+        case "odd": oddGame(); break;
+        case "ball": ballGame(); break;
+        case "catch": catchGame(); break;
+        case "stack": stackGame(); break;
+        case "traffic": trafficGame(); break;
+        case "whack": whackGame(); break;
+        case "swipe": swipeGame(); break;
+        case "gravity": gravityGame(); break;
+        case "color": colorGame(); break;
+        case "pattern": patternGame(); break;
+        case "knife": knifeGame(); break;
+        case "balance": balanceGame(); break;
+        case "panic": panicGame(); break;
+    }
 }
 
-/* 1. SPEED RUSH */
+/* 1. SPEED RUSH - FLY SWATTING */
+
 function spawnTarget(){
-if(!running)return;
-arena.innerHTML="";
-const fly=document.createElement("button");
-fly.className="fly-target";
-fly.textContent="🪰";
-fly.setAttribute("aria-label","Swat the flying fly");
-arena.appendChild(fly);
 
-function moveFly(){
-if(!running||!fly.isConnected)return;
-const maxX=arena.clientWidth-fly.offsetWidth;
-const maxY=arena.clientHeight-fly.offsetHeight;
-fly.style.left=Math.random()*Math.max(0,maxX)+"px";
-fly.style.top=Math.random()*Math.max(0,maxY)+"px";
-}
-moveFly();
-gameData.flyMovement=setInterval(moveFly,Math.max(180,650-score*12));
+    if(!running)return;
 
-fly.addEventListener("click",function(){
-if(!running||!fly.isConnected)return;
-clearInterval(gameData.flyMovement);
-gameData.flyMovement=null;
-const effect=document.createElement("div");
-effect.className="swat-effect";
-effect.textContent="💥";
-effect.style.left=fly.offsetLeft+"px";
-effect.style.top=fly.offsetTop+"px";
-arena.appendChild(effect);
-addScore();
-if(navigator.vibrate)navigator.vibrate(30);
-fly.remove();
-setTimeout(()=>{
-effect.remove();
-if(running)spawnTarget();
-},120);
-});
-message.textContent="🪰 Swat the flying fly! It gets faster as you score!";
+    arena.innerHTML="";
+
+    const fly=document.createElement("button");
+    fly.className="fly-target";
+    fly.textContent="🪰";
+    fly.setAttribute("aria-label","Swat the flying fly");
+
+    arena.appendChild(fly);
+
+    function moveFly(){
+
+        if(!running || !fly.isConnected)return;
+
+        const maxX=arena.clientWidth-fly.offsetWidth;
+        const maxY=arena.clientHeight-fly.offsetHeight;
+
+        const newX=Math.random()*Math.max(0,maxX);
+        const newY=Math.random()*Math.max(0,maxY);
+
+        fly.style.left=newX+"px";
+        fly.style.top=newY+"px";
+    }
+
+    moveFly();
+
+    const speed=Math.max(180,650-score*12);
+
+    gameData.flyMovement=setInterval(moveFly,speed);
+
+    fly.addEventListener("click",function(){
+
+        if(!running || !fly.isConnected)return;
+
+        clearInterval(gameData.flyMovement);
+        gameData.flyMovement=null;
+
+        const effect=document.createElement("div");
+
+        effect.className="swat-effect";
+        effect.textContent="💥";
+        effect.style.left=fly.offsetLeft+"px";
+        effect.style.top=fly.offsetTop+"px";
+
+        arena.appendChild(effect);
+
+        addScore();
+
+        if(navigator.vibrate){
+            navigator.vibrate(30);
+        }
+
+        fly.remove();
+
+        setTimeout(()=>{
+            effect.remove();
+
+            if(running){
+                spawnTarget();
+            }
+        },120);
+
+    });
+
+    message.textContent="🪰 Swat the flying fly! It gets faster as you score!";
 }
 
 /* 2. DON'T TOUCH RED */
+
 function spawnColour(){
-arena.innerHTML="";
-let count=4+Math.min(4,Math.floor(score/5));
-for(let i=0;i<count;i++){
-const red=Math.random()<.35;
-showButton(red?"🔴":"🟢",()=>{
-if(red){
-score=Math.max(0,score-2);
-document.getElementById("score").textContent=score;
-message.textContent="Wrong! Red is dangerous!";
-}else{
-addScore();
-message.textContent="Nice!";
-}
-spawnColour();
-},"target "+(red?"danger":"good"));
-}
+    arena.innerHTML="";
+
+    let count=4+Math.min(4,Math.floor(score/5));
+
+    for(let i=0;i<count;i++){
+        const red=Math.random()<0.35;
+
+        showButton(red?"🔴":"🟢",()=>{
+            if(red){
+                score=Math.max(0,score-2);
+                document.getElementById("score").textContent=score;
+                message.textContent="Wrong! Red is dangerous!";
+            }else{
+                addScore();
+                message.textContent="Nice!";
+            }
+
+            spawnColour();
+        },"target "+(red?"danger":"good"));
+    }
 }
 
-/* 3. LASER ESCAPE */
+/* 3. LASER ESCAPE - ENDLESS MODE */
+
 function laserEscape(){
-arena.innerHTML="";
-arena.style.padding="8px";
-gameData.playerLane=2;
-gameData.laserTimers=[];
-const field=document.createElement("div");
-field.className="laser-field";
-for(let i=0;i<5;i++){
-const laneEl=document.createElement("div");
-laneEl.className="laser-lane";
-laneEl.dataset.lane=i;
-field.appendChild(laneEl);
-}
-arena.appendChild(field);
+    arena.innerHTML="";
+    arena.classList.add("laser-arena");
+    arena.style.padding="8px";
 
-const player=document.createElement("div");
-player.className="laser-player";
-player.textContent="🧍";
-player.style.left="50%";
-arena.appendChild(player);
+    gameData.playerLane=2;
+    gameData.laserTimers=[];
+    gameData.level=1;
 
-const controls=document.createElement("div");
-controls.className="laser-controls";
-const left=document.createElement("button");
-left.className="action";
-left.textContent="⬅ LEFT";
-const right=document.createElement("button");
-right.className="action";
-right.textContent="RIGHT ➡";
-controls.append(left,right);
-arena.appendChild(controls);
+    const levelLabel=document.createElement("div");
+    levelLabel.className="laser-level";
+    levelLabel.id="laserLevel";
+    levelLabel.textContent="LEVEL 1 · EVERY 25 POINTS GETS HARDER";
+    arena.appendChild(levelLabel);
 
-function movePlayer(dir){
-if(!running)return;
-gameData.playerLane=Math.max(0,Math.min(4,gameData.playerLane+dir));
-player.style.left=((gameData.playerLane+.5)*20)+"%";
-}
-left.addEventListener("click",()=>movePlayer(-1));
-right.addEventListener("click",()=>movePlayer(1));
+    const field=document.createElement("div");
+    field.className="laser-field";
 
-let touchX=null;
-arena.onpointerdown=e=>{
-if(!running||e.target.closest("button"))return;
-touchX=e.clientX;
-};
-arena.onpointerup=e=>{
-if(!running||touchX===null)return;
-const dx=e.clientX-touchX;
-if(Math.abs(dx)>18)movePlayer(dx>0?1:-1);
-touchX=null;
-};
-message.textContent="Dodge the glowing laser beams! Use arrows or swipe.";
-scheduleLaser();
+    for(let i=0;i<5;i++){
+        const laneEl=document.createElement("div");
+        laneEl.className="laser-lane";
+        laneEl.dataset.lane=i;
+        field.appendChild(laneEl);
+    }
+
+    arena.appendChild(field);
+
+    const player=document.createElement("div");
+    player.className="laser-player";
+    player.textContent="🧍";
+    player.style.left="50%";
+    arena.appendChild(player);
+
+    const controls=document.createElement("div");
+    controls.className="laser-controls";
+
+    const left=document.createElement("button");
+    left.className="action";
+    left.textContent="⬅ LEFT";
+
+    const right=document.createElement("button");
+    right.className="action";
+    right.textContent="RIGHT ➡";
+
+    controls.append(left,right);
+    arena.appendChild(controls);
+
+    function movePlayer(dir){
+        if(!running)return;
+
+        gameData.playerLane=Math.max(0,Math.min(4,gameData.playerLane+dir));
+        player.style.left=((gameData.playerLane+.5)*20)+"%";
+    }
+
+    left.addEventListener("click",()=>movePlayer(-1));
+    right.addEventListener("click",()=>movePlayer(1));
+
+    let touchX=null;
+
+    arena.onpointerdown=e=>{
+        if(!running||e.target.closest("button"))return;
+        touchX=e.clientX;
+    };
+
+    arena.onpointerup=e=>{
+        if(!running||touchX===null)return;
+
+        const dx=e.clientX-touchX;
+
+        if(Math.abs(dx)>18){
+            movePlayer(dx>0?1:-1);
+        }
+
+        touchX=null;
+    };
+
+    message.textContent="ENDLESS MODE: survive! Every 25 points adds more and faster lasers.";
+
+    scheduleLaser();
 }
 
 function scheduleLaser(){
-if(!running||current!=="laser")return;
-const delay=Math.max(380,950-score*13);
-const timer=setTimeout(()=>{
-if(!running||current!=="laser")return;
-const laserLane=Math.floor(Math.random()*5);
-const laneEl=arena.querySelector('.laser-lane[data-lane="'+laserLane+'"]');
-if(!laneEl){scheduleLaser();return;}
-const beam=document.createElement("div");
-beam.className="laser-warning";
-laneEl.appendChild(beam);
-const activeTimer=setTimeout(()=>{
-if(!running||current!=="laser")return;
-beam.className="laser-beam";
-laneEl.classList.add("laser-lane-hit");
-if(gameData.playerLane===laserLane){
-endGame();
-return;
-}
-addScore();
-const clearTimer=setTimeout(()=>{
-beam.remove();
-laneEl.classList.remove("laser-lane-hit");
-},650);
-gameData.laserTimers.push(clearTimer);
-},220);
-gameData.laserTimers.push(activeTimer);
-scheduleLaser();
-},delay);
-gameData.laserTimers.push(timer);
+    if(!running||current!=="laser")return;
+
+    const level=Math.floor(score/25)+1;
+
+    if(level!==gameData.level){
+        gameData.level=level;
+
+        const label=document.getElementById("laserLevel");
+
+        if(label){
+            label.textContent="LEVEL "+level+" · "+Math.min(4,level)+" LASER(S) PER WAVE";
+        }
+
+        message.textContent="🔥 LEVEL "+level+"! More lasers. Faster attacks!";
+
+        if(navigator.vibrate){
+            navigator.vibrate([35,35,70]);
+        }
+    }
+
+    const delay=Math.max(230,850-(level-1)*105);
+
+    const timer=setTimeout(()=>{
+        if(!running||current!=="laser")return;
+
+        const lanes=[0,1,2,3,4].sort(()=>Math.random()-.5);
+        const beamCount=Math.min(4,level);
+        const selected=lanes.slice(0,beamCount);
+        const duration=Math.max(300,900-(level-1)*115);
+
+        let remaining=selected.length;
+        let waveFailed=false;
+
+        selected.forEach((laneIndex,index)=>{
+            const laneEl=arena.querySelector('.laser-lane[data-lane="'+laneIndex+'"]');
+
+            if(!laneEl)return;
+
+            const warning=document.createElement("div");
+            warning.className="laser-warning";
+            laneEl.appendChild(warning);
+
+            const warnTimer=setTimeout(()=>{
+                if(!running||current!=="laser")return;
+
+                warning.remove();
+
+                const beam=document.createElement("div");
+                beam.className="laser-beam";
+                beam.style.setProperty("--laser-speed",duration+"ms");
+
+                laneEl.appendChild(beam);
+                laneEl.classList.add("laser-lane-hit");
+
+                const hitTimer=setTimeout(()=>{
+                    if(!running||current!=="laser")return;
+
+                    if(gameData.playerLane===laneIndex){
+                        waveFailed=true;
+                        endGame();
+                        return;
+                    }
+
+                    remaining--;
+
+                    beam.remove();
+                    laneEl.classList.remove("laser-lane-hit");
+
+                    if(remaining===0&&!waveFailed){
+                        addScore(1);
+                        scheduleLaser();
+                    }
+
+                },Math.floor(duration*.82));
+
+                gameData.laserTimers.push(hitTimer);
+
+                const removeTimer=setTimeout(()=>{
+                    beam.remove();
+                    laneEl.classList.remove("laser-lane-hit");
+                },duration+100);
+
+                gameData.laserTimers.push(removeTimer);
+
+            },180+index*55);
+
+            gameData.laserTimers.push(warnTimer);
+        });
+
+    },delay);
+
+    gameData.laserTimers.push(timer);
 }
 
 /* 4. LIGHTNING FINGERS - WATERMELON SLICE */
-function watermelonGame(){
-arena.innerHTML="";
-arena.classList.add("watermelon-arena");
-arena.style.padding="15px";
-arena.innerHTML=`
-<div class="watermelon-hint">🍉 TAP ANYWHERE TO SLICE!</div>
-<div class="watermelon-whole" id="melonWhole">🍉</div>
-<div class="knife-swipe" id="knifeSwipe">🔪</div>
-<div class="watermelon-pieces" id="melonPieces"></div>
-<div class="watermelon-hint" id="melonCount">Pieces cut: 0</div>
-`;
-gameData.pieces=0;
-message.textContent="Every tap makes another slice. How many pieces can you cut in 30 seconds?";
 
-arena.onpointerdown=e=>{
-if(!running||current!=="fingers")return;
-e.preventDefault();
-gameData.pieces++;
-addScore();
-const whole=document.getElementById("melonWhole");
-const knife=document.getElementById("knifeSwipe");
-const pieces=document.getElementById("melonPieces");
-const count=document.getElementById("melonCount");
-if(whole){
-whole.classList.remove("cut");
-void whole.offsetWidth;
-whole.classList.add("cut");
-}
-if(knife){
-knife.classList.remove("slice");
-void knife.offsetWidth;
-knife.classList.add("slice");
-}
-if(pieces){
-const shown=Math.min(gameData.pieces,24);
-pieces.textContent="🍉".repeat(shown);
-if(gameData.pieces>24)pieces.textContent+=" × "+gameData.pieces;
-}
-if(count)count.textContent="Pieces cut: "+gameData.pieces;
-if(navigator.vibrate)navigator.vibrate(12);
-};
+function watermelonGame(){
+    arena.innerHTML="";
+    arena.classList.add("watermelon-arena");
+    arena.style.padding="8px";
+
+    arena.innerHTML=`
+      <div class="melon-stage">
+        <div class="watermelon-hint">🍉 TAP ANYWHERE TO SLICE!</div>
+        <div class="melon-fruit" id="melonWhole"></div>
+        <div class="melon-knife" id="melonKnife"></div>
+        <div class="melon-stack" id="melonPieces"></div>
+        <div class="melon-counter" id="melonCount">Pieces cut: 0</div>
+      </div>
+    `;
+
+    gameData.pieces=0;
+
+    message.textContent="Tap anywhere in the play area. Watch each watermelon slice fall!";
+
+    arena.onpointerdown=e=>{
+        if(!running||current!=="fingers")return;
+
+        e.preventDefault();
+
+        gameData.pieces++;
+        addScore();
+
+        const fruit=document.getElementById("melonWhole");
+        const knife=document.getElementById("melonKnife");
+        const stack=document.getElementById("melonPieces");
+        const count=document.getElementById("melonCount");
+
+        if(fruit){
+            fruit.classList.remove("cut");
+            void fruit.offsetWidth;
+            fruit.classList.add("cut");
+        }
+
+        if(knife){
+            knife.classList.remove("slice");
+            void knife.offsetWidth;
+            knife.classList.add("slice");
+        }
+
+        if(stack){
+            const slice=document.createElement("div");
+            slice.className="melon-slice";
+            stack.appendChild(slice);
+
+            while(stack.children.length>8){
+                stack.removeChild(stack.firstChild);
+            }
+        }
+
+        if(count){
+            count.textContent="Pieces cut: "+gameData.pieces;
+        }
+
+        if(navigator.vibrate){
+            navigator.vibrate(15);
+        }
+    };
 }
 
 /* 5. MEMORY MASTER */
+
 const colours=["🔴","🟢","🔵","🟡"];
+
 function memoryGame(){
-arena.innerHTML="";
-if(!gameData.sequence){
-gameData.sequence=[];
-gameData.sequence.push(randomItem(colours));
-}
-message.textContent="Watch the sequence!";
-const display=document.createElement("div");
-display.className="big";
-display.textContent=gameData.sequence.join(" ");
-arena.appendChild(display);
-gameData.timeout=setTimeout(()=>{
-if(!running)return;
-arena.innerHTML="";
-message.textContent="Repeat the sequence!";
-gameData.input=[];
-gameData.sequence.forEach(v=>{
-showButton(v,()=>{
-gameData.input.push(v);
-if(gameData.input.length===gameData.sequence.length){
-if(gameData.input.every((x,j)=>x===gameData.sequence[j])){
-addScore();
-gameData.sequence.push(randomItem(colours));
-memoryGame();
-}else{
-message.textContent="Incorrect sequence!";
-endGame();
-}
-}
-});
-});
-},1200);
+    arena.innerHTML="";
+
+    if(!gameData.sequence){
+        gameData.sequence=[];
+        gameData.sequence.push(randomItem(colours));
+    }
+
+    message.textContent="Watch the sequence!";
+
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent=gameData.sequence.join(" ");
+
+    arena.appendChild(display);
+
+    gameData.timeout=setTimeout(()=>{
+        if(!running)return;
+
+        arena.innerHTML="";
+        message.textContent="Repeat the sequence!";
+        gameData.input=[];
+
+        gameData.sequence.forEach((v)=>{
+            showButton(v,()=>{
+                gameData.input.push(v);
+
+                if(gameData.input.length===gameData.sequence.length){
+                    if(gameData.input.every((x,j)=>x===gameData.sequence[j])){
+                        addScore();
+                        gameData.sequence.push(randomItem(colours));
+                        memoryGame();
+                    }else{
+                        message.textContent="Incorrect sequence!";
+                        endGame();
+                    }
+                }
+            });
+        });
+
+    },1200);
 }
 
 /* 6. NUMBER NINJA */
+
 function numberGame(){
-arena.innerHTML="";
-let number=String(Math.floor(1000+Math.random()*9000));
-gameData.number=number;
-const display=document.createElement("div");
-display.className="big";
-display.textContent=number;
-arena.appendChild(display);
-message.textContent="Remember this number!";
-gameData.timeout=setTimeout(()=>{
-if(!running)return;
-arena.innerHTML="";
-message.textContent="Which number did you see?";
-shuffleArray([number,randomNumber(),randomNumber(),randomNumber()]).forEach(n=>{
-showButton(n,()=>{
-if(n===gameData.number){
-addScore();
-numberGame();
-}else{
-message.textContent="Wrong number!";
-endGame();
+    arena.innerHTML="";
+
+    let number=String(Math.floor(1000+Math.random()*9000));
+    gameData.number=number;
+
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent=number;
+
+    arena.appendChild(display);
+    message.textContent="Remember this number!";
+
+    gameData.timeout=setTimeout(()=>{
+        if(!running)return;
+
+        arena.innerHTML="";
+        message.textContent="Which number did you see?";
+
+        shuffleArray([number,randomNumber(),randomNumber(),randomNumber()])
+        .forEach(n=>{
+            showButton(n,()=>{
+                if(n===gameData.number){
+                    addScore();
+                    numberGame();
+                }else{
+                    message.textContent="Wrong number!";
+                    endGame();
+                }
+            });
+        });
+
+    },1600);
 }
-});
-});
-},1600);
+
+function randomNumber(){
+    return String(Math.floor(1000+Math.random()*9000));
 }
-function randomNumber(){return String(Math.floor(1000+Math.random()*9000))}
-function shuffleArray(a){return a.sort(()=>Math.random()-.5)}
+
+function shuffleArray(a){
+    return a.sort(()=>Math.random()-0.5);
+}
 
 /* 7. EMOJI MEMORY */
+
 const emojis=["🐶","🐱","🐸","🦊","🐼","🐵","🐰","🦁"];
+
 function emojiGame(){
-arena.innerHTML="";
-if(!gameData.sequence){
-gameData.sequence=[];
-gameData.sequence.push(randomItem(emojis));
-}
-const display=document.createElement("div");
-display.className="big";
-display.textContent=gameData.sequence.join(" ");
-arena.appendChild(display);
-message.textContent="Remember the emojis!";
-gameData.timeout=setTimeout(()=>{
-if(!running)return;
-arena.innerHTML="";
-message.textContent="Select the last emoji!";
-const correct=gameData.sequence[gameData.sequence.length-1];
-shuffleArray([correct,randomItem(emojis),randomItem(emojis),randomItem(emojis)]).forEach(e=>{
-showButton(e,()=>{
-if(e===correct){
-addScore();
-gameData.sequence.push(randomItem(emojis));
-emojiGame();
-}else endGame();
-});
-});
-},1400);
+    arena.innerHTML="";
+
+    if(!gameData.sequence){
+        gameData.sequence=[];
+        gameData.sequence.push(randomItem(emojis));
+    }
+
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent=gameData.sequence.join(" ");
+
+    arena.appendChild(display);
+    message.textContent="Remember the emojis!";
+
+    gameData.timeout=setTimeout(()=>{
+        if(!running)return;
+
+        arena.innerHTML="";
+        message.textContent="Select the last emoji!";
+
+        const correct=gameData.sequence[gameData.sequence.length-1];
+
+        shuffleArray([
+            correct,
+            randomItem(emojis),
+            randomItem(emojis),
+            randomItem(emojis)
+        ]).forEach(e=>{
+            showButton(e,()=>{
+                if(e===correct){
+                    addScore();
+                    gameData.sequence.push(randomItem(emojis));
+                    emojiGame();
+                }else{
+                    endGame();
+                }
+            });
+        });
+
+    },1400);
 }
 
 /* 8. ODD ONE OUT */
+
 function oddGame(){
-arena.innerHTML="";
-let base=randomItem(["🐶","🐱","🍎","🚗","⭐","🐸"]);
-let odd=randomItem(emojis.filter(e=>e!==base));
-let arr=Array(8).fill(base);
-let index=Math.floor(Math.random()*8);
-arr[index]=odd;
-message.textContent="Find the different emoji!";
-arr.forEach((e,i)=>{
-showButton(e,()=>{
-if(i===index){
-addScore();
-oddGame();
-}else endGame();
-});
-});
+    arena.innerHTML="";
+
+    let base=randomItem(["🐶","🐱","🍎","🚗","⭐","🐸"]);
+    let odd=randomItem(emojis.filter(e=>e!==base));
+
+    let arr=Array(8).fill(base);
+    let index=Math.floor(Math.random()*8);
+
+    arr[index]=odd;
+
+    message.textContent="Find the different emoji!";
+
+    arr.forEach((e,i)=>{
+        showButton(e,()=>{
+            if(i===index){
+                addScore();
+                oddGame();
+            }else{
+                endGame();
+            }
+        });
+    });
 }
 
 /* 9. KEEP IT UP */
+
 function ballGame(){
-arena.innerHTML="";
-const b=showButton("🏀 TAP!",()=>{
-addScore();
-ballGame();
-});
-b.style.width="160px";
-b.style.height="100px";
-message.textContent="Tap the ball before it falls!";
+    arena.innerHTML="";
+
+    const b=showButton("🏀 TAP!",()=>{
+        addScore();
+        ballGame();
+    });
+
+    b.style.width="160px";
+    b.style.height="100px";
+
+    message.textContent="Tap the ball before it falls!";
 }
 
 /* 10. CATCH MASTER */
+
 function catchGame(){
-arena.innerHTML="";
-message.textContent="Choose the side where the fruit falls!";
-let side=Math.random()<.5?"LEFT":"RIGHT";
-let fruit=randomItem(["🍎","🍊","🍌","🍇"]);
-const display=document.createElement("div");
-display.className="big";
-display.textContent=fruit+" ⬇️";
-arena.appendChild(display);
-const row=document.createElement("div");
-row.className="answer-grid";
-arena.appendChild(row);
-["LEFT","RIGHT"].forEach(s=>{
-const b=document.createElement("button");
-b.textContent=s==="LEFT"?"⬅️ LEFT":"RIGHT ➡️";
-b.className="action";
-b.onclick=()=>{
-if(!running)return;
-if(s===side){
-addScore();
-catchGame();
-}else endGame();
-};
-row.appendChild(b);
-});
+    arena.innerHTML="";
+
+    message.textContent="Choose the side where the fruit falls!";
+
+    let side=Math.random()<0.5?"LEFT":"RIGHT";
+    let fruit=randomItem(["🍎","🍊","🍌","🍇"]);
+
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent=fruit+" ⬇️";
+
+    arena.appendChild(display);
+
+    const row=document.createElement("div");
+    row.className="answer-grid";
+    arena.appendChild(row);
+
+    ["LEFT","RIGHT"].forEach(s=>{
+        const b=document.createElement("button");
+
+        b.textContent=s==="LEFT"?"⬅️ LEFT":"RIGHT ➡️";
+        b.className="action";
+
+        b.onclick=()=>{
+            if(!running)return;
+
+            if(s===side){
+                addScore();
+                catchGame();
+            }else{
+                endGame();
+            }
+        };
+
+        row.appendChild(b);
+    });
 }
 
 /* 11. PERFECT STACK */
+
 function stackGame(){
-arena.innerHTML="";
-let offset=Math.floor(Math.random()*100);
-const bar=document.createElement("div");
-bar.style.width="100%";
-bar.style.height="25px";
-bar.style.background="linear-gradient(90deg,#ffcf56 0 40%,#24a879 40% 60%,#ffcf56 60%)";
-arena.appendChild(bar);
-showButton("DROP BLOCK",()=>{
-let accuracy=Math.abs(offset-50);
-if(accuracy<25){
-addScore();
-stackGame();
-}else endGame();
-});
-message.textContent="Try to land in the green zone!";
+    arena.innerHTML="";
+
+    let offset=Math.floor(Math.random()*100);
+
+    const bar=document.createElement("div");
+    bar.style.width="100%";
+    bar.style.height="25px";
+    bar.style.background="linear-gradient(90deg,#ffcf56 0 40%,#24a879 40% 60%,#ffcf56 60%)";
+
+    arena.appendChild(bar);
+
+    showButton("DROP BLOCK",()=>{
+        let accuracy=Math.abs(offset-50);
+
+        if(accuracy<25){
+            addScore();
+            stackGame();
+        }else{
+            endGame();
+        }
+    });
+
+    message.textContent="Try to land in the green zone!";
 }
 
 /* 12. TRAFFIC DODGE */
+
 function trafficGame(){
-arena.innerHTML="";
-let cars=["🚗","🚙","🚕"];
-let dangerLane=Math.floor(Math.random()*3);
-const row=document.createElement("div");
-row.className="answer-grid";
-arena.appendChild(row);
-["⬅️","⬆️","➡️"].forEach((v,i)=>{
-const b=document.createElement("button");
-b.textContent=v+" "+cars[i];
-b.className="action";
-b.onclick=()=>{
-if(!running)return;
-if(i!==dangerLane){
-addScore();
-trafficGame();
-}else endGame();
-};
-row.appendChild(b);
-});
-message.textContent="Choose a safe lane!";
+    arena.innerHTML="";
+
+    let cars=["🚗","🚙","🚕"];
+    let dangerLane=Math.floor(Math.random()*3);
+
+    const row=document.createElement("div");
+    row.className="answer-grid";
+    arena.appendChild(row);
+
+    ["⬅️","⬆️","➡️"].forEach((v,i)=>{
+        const b=document.createElement("button");
+
+        b.textContent=v+" "+cars[i];
+        b.className="action";
+
+        b.onclick=()=>{
+            if(!running)return;
+
+            if(i!==dangerLane){
+                addScore();
+                trafficGame();
+            }else{
+                endGame();
+            }
+        };
+
+        row.appendChild(b);
+    });
+
+    message.textContent="Choose a safe lane!";
 }
 
 /* 13. WHACK ATTACK */
+
 function whackGame(){
-arena.innerHTML="";
-let target=Math.floor(Math.random()*6);
-for(let i=0;i<6;i++){
-showButton(i===target?"🐹":"🕳️",()=>{
-if(i===target){
-addScore();
-whackGame();
-}else{
-score=Math.max(0,score-1);
-document.getElementById("score").textContent=score;
-whackGame();
-}
-});
-}
-message.textContent="Hit the hamster!";
+    arena.innerHTML="";
+
+    let target=Math.floor(Math.random()*6);
+
+    for(let i=0;i<6;i++){
+        showButton(i===target?"🐹":"🕳️",()=>{
+            if(i===target){
+                addScore();
+                whackGame();
+            }else{
+                score=Math.max(0,score-1);
+                document.getElementById("score").textContent=score;
+                whackGame();
+            }
+        });
+    }
+
+    message.textContent="Hit the hamster!";
 }
 
 /* 14. SWIPE NINJA */
+
 function swipeGame(){
-arena.innerHTML="";
-const isBomb=Math.random()<.25;
-showButton(isBomb?"💣":"🍉",()=>{
-if(isBomb)endGame();
-else{
-addScore();
-swipeGame();
-}
-},"target "+(isBomb?"danger":"good"));
-message.textContent="Tap the fruit. Avoid the bomb!";
+    arena.innerHTML="";
+
+    const isBomb=Math.random()<0.25;
+
+    showButton(isBomb?"💣":"🍉",()=>{
+        if(isBomb){
+            endGame();
+        }else{
+            addScore();
+            swipeGame();
+        }
+    },"target "+(isBomb?"danger":"good"));
+
+    message.textContent="Tap the fruit. Avoid the bomb!";
 }
 
 /* 15. GRAVITY FLIP */
+
 function gravityGame(){
-arena.innerHTML="";
-showButton("FLIP GRAVITY 🌍",()=>{
-if(Math.random()<.65){
-addScore();
-gravityGame();
-}else endGame();
-});
-message.textContent="Flip to dodge the next obstacle!";
+    arena.innerHTML="";
+
+    showButton("FLIP GRAVITY 🌍",()=>{
+        if(Math.random()<0.65){
+            addScore();
+            gravityGame();
+        }else{
+            endGame();
+        }
+    });
+
+    message.textContent="Flip to dodge the next obstacle!";
 }
 
 /* 16. COLOR CONFUSION */
+
 const colorOptions=[
 {n:"RED",v:"#ef5264"},
 {n:"BLUE",v:"#3989f5"},
 {n:"GREEN",v:"#25bb82"},
 {n:"YELLOW",v:"#ffcf56"}
 ];
+
 function colorGame(){
-arena.innerHTML="";
-const actual=randomItem(colorOptions);
-const word=randomItem(colorOptions);
-const display=document.createElement("div");
-display.className="big";
-display.textContent=word.n;
-display.style.color=actual.v;
-arena.appendChild(display);
-message.textContent="Choose the INK colour!";
-colorOptions.forEach(c=>{
-showButton(c.n,()=>{
-if(c.n===actual.n){
-addScore();
-colorGame();
-}else endGame();
-});
-});
+    arena.innerHTML="";
+
+    const actual=randomItem(colorOptions);
+    const word=randomItem(colorOptions);
+
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent=word.n;
+    display.style.color=actual.v;
+
+    arena.appendChild(display);
+
+    message.textContent="Choose the INK colour!";
+
+    colorOptions.forEach(c=>{
+        showButton(c.n,()=>{
+            if(c.n===actual.n){
+                addScore();
+                colorGame();
+            }else{
+                endGame();
+            }
+        });
+    });
 }
 
 /* 17. PATTERN BREAKER */
+
 function patternGame(){
-arena.innerHTML="";
-const start=Math.floor(Math.random()*5)+1;
-const gap=Math.floor(Math.random()*5)+2;
-const arr=[0,1,2].map(i=>start+i*gap);
-const answer=start+3*gap;
-const display=document.createElement("div");
-display.className="big";
-display.textContent=arr.join(" , ")+" , ?";
-arena.appendChild(display);
-message.textContent="What comes next?";
-shuffleArray([answer,answer+1,answer+3,answer-2]).forEach(n=>{
-showButton(n,()=>{
-if(n===answer){
-addScore();
-patternGame();
-}else endGame();
-});
-});
+    arena.innerHTML="";
+
+    const start=Math.floor(Math.random()*5)+1;
+    const gap=Math.floor(Math.random()*5)+2;
+
+    const arr=[0,1,2].map(i=>start+i*gap);
+    const answer=start+3*gap;
+
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent=arr.join(" , ")+" , ?";
+
+    arena.appendChild(display);
+
+    message.textContent="What comes next?";
+
+    shuffleArray([answer,answer+1,answer+3,answer-2]).forEach(n=>{
+        showButton(n,()=>{
+            if(n===answer){
+                addScore();
+                patternGame();
+            }else{
+                endGame();
+            }
+        });
+    });
 }
 
 /* 18. KNIFE HIT CHALLENGE */
+
 function knifeGame(){
-arena.innerHTML="";
-let target=Math.floor(Math.random()*5);
-const display=document.createElement("div");
-display.className="big";
-display.textContent="🎯";
-arena.appendChild(display);
-message.textContent="Choose a safe spot!";
-for(let i=0;i<5;i++){
-showButton("🔪",()=>{
-if(i===target){
-addScore();
-knifeGame();
-}else endGame();
-});
-}
+    arena.innerHTML="";
+
+    let target=Math.floor(Math.random()*5);
+
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent="🎯";
+
+    arena.appendChild(display);
+
+    message.textContent="Choose a safe spot!";
+
+    for(let i=0;i<5;i++){
+        showButton("🔪",()=>{
+            if(i===target){
+                addScore();
+                knifeGame();
+            }else{
+                endGame();
+            }
+        });
+    }
 }
 
 /* 19. DON'T DROP IT */
+
 function balanceGame(){
-arena.innerHTML="";
-const display=document.createElement("div");
-display.className="big";
-display.textContent="🥚";
-arena.appendChild(display);
-showButton("⬅️ LEFT",()=>{
-balance=Math.max(-3,balance-1);
-checkBalance();
-});
-showButton("RIGHT ➡️",()=>{
-balance=Math.min(3,balance+1);
-checkBalance();
-});
-message.textContent="Keep the balance in the middle!";
-if(!gameData.balanceTimer){
-gameData.balanceTimer=setInterval(()=>{
-if(!running)return;
-balance+=Math.random()<.5?1:-1;
-checkBalance();
-},1500);
+    arena.innerHTML="";
+
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent="🥚";
+
+    arena.appendChild(display);
+
+    showButton("⬅️ LEFT",()=>{
+        balance=Math.max(-3,balance-1);
+        checkBalance();
+    });
+
+    showButton("RIGHT ➡️",()=>{
+        balance=Math.min(3,balance+1);
+        checkBalance();
+    });
+
+    message.textContent="Keep the balance in the middle!";
+
+    if(!gameData.balanceTimer){
+        gameData.balanceTimer=setInterval(()=>{
+            if(!running)return;
+
+            balance+=Math.random()<0.5?1:-1;
+            checkBalance();
+
+        },1500);
+    }
 }
-}
+
 function checkBalance(){
-if(Math.abs(balance)>=3){
-if(gameData.balanceTimer){
-clearInterval(gameData.balanceTimer);
-gameData.balanceTimer=null;
-}
-endGame();
-}else{
-addScore();
-message.textContent="Balance: "+balance;
-}
+    if(Math.abs(balance)>=3){
+        if(gameData.balanceTimer){
+            clearInterval(gameData.balanceTimer);
+            gameData.balanceTimer=null;
+        }
+
+        endGame();
+    }else{
+        addScore();
+        message.textContent="Balance: "+balance;
+    }
 }
 
 /* 20. EMOJI PANIC */
+
 function panicGame(){
-arena.innerHTML="";
-const choices=[
-{e:"🐶",a:"BARK"},
-{e:"🐱",a:"MEOW"},
-{e:"🐸",a:"JUMP"},
-{e:"🐍",a:"SLITHER"}
-];
-const item=randomItem(choices);
-const display=document.createElement("div");
-display.className="big";
-display.textContent=item.e;
-arena.appendChild(display);
-message.textContent="What should it do?";
-shuffleArray(["BARK","MEOW","JUMP","SLITHER"]).forEach(a=>{
-showButton(a,()=>{
-if(a===item.a){
-addScore();
-panicGame();
-}else endGame();
-});
-});
+    arena.innerHTML="";
+
+    const choices=[
+        {e:"🐶",a:"BARK"},
+        {e:"🐱",a:"MEOW"},
+        {e:"🐸",a:"JUMP"},
+        {e:"🐍",a:"SLITHER"}
+    ];
+
+    const item=randomItem(choices);
+
+    const display=document.createElement("div");
+    display.className="big";
+    display.textContent=item.e;
+
+    arena.appendChild(display);
+
+    message.textContent="What should it do?";
+
+    shuffleArray(["BARK","MEOW","JUMP","SLITHER"]).forEach(a=>{
+        showButton(a,()=>{
+            if(a===item.a){
+                addScore();
+                panicGame();
+            }else{
+                endGame();
+            }
+        });
+    });
 }
 
 /* GAME END */
+
 function endGame(){
-if(!running)return;
-stopGame();
-const oldBest=Number(localStorage.getItem("playpop_"+current)||0);
-if(score>oldBest){
-localStorage.setItem("playpop_"+current,score);
-best=score;
-}
-document.getElementById("resultScore").textContent="Score: "+score;
-document.getElementById("resultBest").textContent="Personal best: "+best;
-document.getElementById("best").textContent=best;
-document.getElementById("resultTitle").textContent=score>=20?"AMAZING! 🏆":"GOOD TRY!";
-document.getElementById("result").classList.remove("hidden");
-document.getElementById("startButton").classList.remove("hidden");
-document.getElementById("startButton").textContent="PLAY AGAIN";
-arena.innerHTML="Game finished!";
-message.textContent="Can you beat your score?";
+    if(!running)return;
+
+    stopGame();
+
+    const oldBest=Number(localStorage.getItem("playpop_"+current)||0);
+
+    if(score>oldBest){
+        localStorage.setItem("playpop_"+current,score);
+        best=score;
+    }
+
+    document.getElementById("resultScore").textContent="Score: "+score;
+    document.getElementById("resultBest").textContent="Personal best: "+best;
+    document.getElementById("best").textContent=best;
+
+    document.getElementById("resultTitle").textContent=
+        score>=20?"AMAZING! 🏆":"GOOD TRY!";
+
+    document.getElementById("result").classList.remove("hidden");
+    document.getElementById("startButton").classList.remove("hidden");
+    document.getElementById("startButton").textContent="PLAY AGAIN";
+
+    arena.innerHTML="Game finished!";
+    message.textContent="Can you beat your score?";
 }
 
 /* SHARE SCORE */
+
 function shareScore(){
-const title=games.find(g=>g[0]===current)[2];
-const text="I scored "+score+" in "+title+" on PlayPop! Can you beat me?";
-if(navigator.share){
-navigator.share({title:"PlayPop",text:text,url:location.href}).catch(()=>{});
-}else alert(text);
+    const title=games.find(g=>g[0]===current)[2];
+
+    const text="I scored "+score+" in "+title+" on PlayPop! Can you beat me?";
+
+    if(navigator.share){
+        navigator.share({
+            title:"PlayPop",
+            text:text,
+            url:location.href
+        }).catch(()=>{});
+    }else{
+        alert(text);
+    }
 }
 
+/* CLEANUP */
+
 window.addEventListener("pagehide",stopGame);
+
 </script>
+
 </body>
 </html>
